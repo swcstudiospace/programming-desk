@@ -30,7 +30,7 @@ permissions:
 jobs:
   secrets:
     name: Gitleaks (secrets)
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     # security-events: write is declared per-job, not at the workflow root, per SECURITY.md
     # ("widen permissions one job at a time, never at the workflow root") — each job needs it
     # only for its own optional upload-sarif step below. Uploading to code scanning requires
@@ -98,7 +98,7 @@ jobs:
 
   semgrep:
     name: Semgrep (SAST)
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -164,7 +164,7 @@ jobs:
 
   bandit:
     name: Bandit (Python SAST)
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write
@@ -275,7 +275,7 @@ jobs:
 
   dependencies:
     name: pip-audit / Trivy (SCA)
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       security-events: write

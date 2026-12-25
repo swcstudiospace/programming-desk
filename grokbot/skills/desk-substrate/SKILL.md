@@ -14,8 +14,9 @@ substrate address.
 
 `swcstudiospace/agent-substrate` was not readable (GitHub 404). Substrate sentences cite a
 commit in the history digest of main `feb597f` (`git log --stat` since 8 Oct 2026). A path is
-a path that commit's stat lists. The file was not opened. Flag names the digest does not print
-are marked as the desk task's names.
+a path that commit's stat lists. The file was not opened, so substrate sentences are digest-only
+and unverified against the source. Where the digest does not print a flag or field name, none is
+given: do not invent, set, or pass one.
 
 ```
 Need substrate behavior?
@@ -33,20 +34,19 @@ Need substrate behavior?
 
 - Identical concurrent misses share one load. A waiter whose budget is spent starts no load.
   Shadow-by-default stale-while-revalidate does not delay a completed answer. Stat:
-  `packages/mcp-server/src/cache.ts`. Desk-task flag: `SUBSTRATE_CACHE_SWR`. Do not set it,
-  and do not retry a slow `desk_brief` to help the fill.
+  `packages/mcp-server/src/cache.ts`. No flag name is printed in the digest — do not invent
+  or set one, and do not retry a slow `desk_brief` to help the fill.
 - Compact, state-carrying brief profile for the Grok Bot, shadow by default, with an
-  estimated-spend SLI. Stat: `packages/mcp-server/src/brief-profile.ts`. Desk-task names:
-  `profile` `full|compact`, `SUBSTRATE_BRIEF_PROFILE`. The digest does not print those
-  strings. `desk_brief` has no `profile` argument. Do not call the result compact or full.
-  A suddenly short brief is unverified.
+  estimated-spend SLI. Stat: `packages/mcp-server/src/brief-profile.ts`. No profile field
+  name or values are printed in the digest. `desk_brief` has no `profile` argument. Do not
+  call the result compact or full. A suddenly short brief is unverified.
 - Warm own-bank recall snapshot, read from the cache only, off by default. Stat:
-  `packages/mcp-server/src/recall-snapshot.ts`. Desk-task flag: `SUBSTRATE_BRIEF_RECALL`.
+  `packages/mcp-server/src/recall-snapshot.ts`. No flag name is printed in the digest.
   The gateway still recalls inside `desk_brief`
   (`services/desk-gateway/src/desk_gateway/tools/core.py` gathers both). An empty substrate
   string with a populated `recall` is a recall.
 - Read-only Hindsight inventory. Stat: `packages/mcp-server/src/hindsight-inventory.ts`.
-  Desk-task flag: `SUBSTRATE_HINDSIGHT_INVENTORY`. The digest does not print that default.
+  No flag name or default is printed in the digest.
   A missing inventory is not an empty bank list. Banks past a truncated listing are not
   missing.
 - A brief too large to cache is composed once, and the fallback text does not carry recall
@@ -76,9 +76,9 @@ or the canary.
 
 ## §3 `omp-sessions`
 
-The history digest does not name `omp-sessions`. The desk task records it as a read-only
-Hindsight bank: 68 omp session digests, one document per session, tagged by repo and date.
-This seat did not re-count them. `desk_memory_recall` has no bank argument (`core.py`), so a
+The history digest does not name `omp-sessions`, and this seat did not re-count or read it:
+its contents, document count, per-session shape, and any repo/date tagging are **unverified**
+and are not asserted here. `desk_memory_recall` has no bank argument (`core.py`), so a
 miss is not "no omp session". Do not retain into `omp-sessions`. A hit that shows up later
 inside a brief is a pointer. Open the repo and the date before claiming the digest.
 

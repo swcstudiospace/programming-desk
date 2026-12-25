@@ -12,8 +12,8 @@ gates: [G-2, G-3]
 The desk's memory plane is Hindsight, reached only through the gateway: `desk_brief` at turn
 start, `desk_memory_recall` when you need a fact, `desk_memory_retain` when you have one worth
 keeping. Writable banks: `pd-<seat>` is yours; `pd-desk` is shared, written by LEAD and
-QUALITY, read by all; `pd-lead-reports` is LEAD's. `omp-sessions` is a read-only recall source
-(one omp session digest per document, tagged by repo and date). The gateway picks the banks
+QUALITY, read by all; `pd-lead-reports` is LEAD's. `omp-sessions` contents are unverified (not named in the substrate
+digest; no count, per-session shape, or tagging is asserted). The gateway picks the banks
 from the seat token, so `desk_memory_recall` does not take a bank name and does not search
 `omp-sessions`. A weekly `reflect` prunes the writable banks into mental models without your
 involvement.
@@ -53,7 +53,7 @@ useless line, and the audit event still records that one was sent.
 | `pd-<seat>` | The seat | The seat | Own decisions, environment facts, verified commands, review risks |
 | `pd-desk` | LEAD, QUALITY | All seats | Team-wide facts: hosts, conventions, standing decisions, gate outcomes worth remembering |
 | `pd-lead-reports` | LEAD | LEAD | Dispatch and report history |
-| `omp-sessions` | Not a desk seat. Do not retain into it | Not via `desk_memory_recall` (no bank argument) | omp session digests, one document per session, tagged by repo and date. The count recorded with this skill is 68. This seat did not re-count the bank |
+| `omp-sessions` | Not a desk seat. Do not retain into it | Not via `desk_memory_recall` (no bank argument) | Unverified: not named in the digest and not re-counted/read here; no contents, count, per-session shape, or tagging claimed |
 
 Your endpoint writes to your own bank only; the gateway derives the bank from the seat token, so
 there is no argument to get wrong. A fact that belongs to the team goes to LEAD or QUALITY with
@@ -113,13 +113,13 @@ Recall and the brief fail open (`skills/desk-gateway` §2): an empty brief with 
 `services/desk-gateway/src/desk_gateway/tools/core.py` gathers the substrate brief and
 `memory_recall` together. Substrate `40890e4` (PR #64) adds a warm own-bank recall snapshot
 the brief reads from the cache only, off by default (stat:
-`packages/mcp-server/src/recall-snapshot.ts`; the file was not opened). The desk task names
-that flag `SUBSTRATE_BRIEF_RECALL`. An empty substrate string is not an empty gateway recall.
+`packages/mcp-server/src/recall-snapshot.ts`; the file was not opened). No flag name is printed
+in the digest — do not invent or set one. An empty substrate string is not an empty gateway recall.
 Read both.
 
 The same commit adds a compact, state-carrying brief profile for the Grok Bot, shadow by
-default (stat: `packages/mcp-server/src/brief-profile.ts`). The desk task names `profile`
-`full|compact` and `SUBSTRATE_BRIEF_PROFILE`. The digest does not print those strings. The
+default (stat: `packages/mcp-server/src/brief-profile.ts`). No profile field name or values
+are printed in the digest. The
 desk tool does not accept `profile`. A short brief is unverified, not a smaller memory.
 `skills/desk-gateway` §7 has the cache split and the etag gap on the desk result.
 
@@ -147,10 +147,10 @@ correction with the new receipt; reflect resolves contradictions towards the new
 
 ### §6 `omp-sessions` is read-only
 
-`omp-sessions` holds omp session digests: one document per session, tagged by repo and date.
-The desk task's figure is 68 digests. The history digest of agent-substrate main `feb597f`
-(commits since 8 Oct 2026) does not name this bank, so there is no substrate path to cite.
-This seat did not re-count the bank. `memory_recall` in
+`omp-sessions` contents are unverified: the history digest of agent-substrate main `feb597f`
+(commits since 8 Oct 2026) does not name this bank, so there is no substrate path to cite, and
+this seat did not re-count or read it. No document count, per-session shape, or tagging is
+asserted here. `memory_recall` in
 `services/desk-gateway/src/desk_gateway/tools/core.py` searches the seat's own bank and, when
 `include_shared` is true, the shared banks on the seat token. It has no bank argument.
 
@@ -165,7 +165,7 @@ What a seat does:
 - `40890e4` adds a read-only Hindsight inventory (stat:
   `packages/mcp-server/src/hindsight-inventory.ts`, file not opened) and an own-bank recall
   snapshot that is off by default (stat: `packages/mcp-server/src/recall-snapshot.ts`). The
-  desk task names the flags `SUBSTRATE_HINDSIGHT_INVENTORY` and `SUBSTRATE_BRIEF_RECALL`. A
+  no flag names for either are printed in the digest — do not invent or set one. A
   hit that later arrives inside a brief is still a hint. Open the repo and the date it names
   before claiming it (§4).
 - Do not migrate, drill, or rewrite the bank. `feb597f` (PR #67) is the guarded migrate and

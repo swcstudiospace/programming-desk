@@ -140,7 +140,7 @@
       "pending": true,
       "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/230",
       "owner_seat": "bot-00-programming-lead",
-      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Cites agent-substrate commit SHAs."
+      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Pending on this draft branch only: receipt records G-1/G-2 FAIL, not merge-ready — do not re-save as a standing or approved skill until merged with bot-06-quality-security ownership/approval recorded."
     },
     {
       "name": "desk-run",

@@ -61,11 +61,11 @@
   ],
   "unverified": [
     "swcstudiospace/agent-substrate returned GitHub 404. Substrate instructions cite commit SHAs and paths from the attached history digest of main feb597f (git log --stat since 8 Oct 2026). Those files were not opened.",
-    "The digest does not print SUBSTRATE_CACHE_SWR, SUBSTRATE_BRIEF_PROFILE, SUBSTRATE_BRIEF_RECALL, SUBSTRATE_HINDSIGHT_INVENTORY, etag, if_none_match, or include_expired. The skills name the first four as the desk task's flag names next to 40890e4, and they refuse to invent the etag fields.",
-    "omp-sessions is not named in that digest. The 68-document figure is the desk task's count. This seat did not re-count the bank and desk_memory_recall has no bank argument, so the bank was not read.",
-    "approved_by is unset. This receipt is not an independent review.",
+    "The digest prints no flag/field names for the 40890e4 brief pipeline (nor etag, if_none_match, or include_expired). The skills no longer give any desk-task flag or profile names beside the SHAs: do not invent, set, or pass one. Substrate SHAs/stat paths are digest-only, files not opened.",
+    "omp-sessions is not named in that digest. This seat did not re-count or read the bank and desk_memory_recall has no bank argument, so its contents, any document count, per-session shape, and any repo/date tagging are unverified and are not asserted in the skills.",
+    "approved_by is unset. This receipt is not an independent review and is not a passing receipt.",
     "Receipt path requested as .receipts/lead/desk-substrate-memory-skills.json. That path matches no ownership rule, so the receipt is .receipts/bot-00-programming-lead/desk-substrate-memory-skills.json.",
-    "Not merge-ready. G-1 fails on skills/** edited from a bot-00 branch. Greptile was not run."
+    "DO NOT MERGE as-is: not merge-ready. G-1 FAILS because skills/** is owned by bot-06-quality-security and was edited from a bot-00 branch, and G-2 FAILS because approved_by is missing. Cure requires bot-06-quality-security to own/approve the skills/** change on its own authority and an independent approved_by to be recorded; this bot-00 receipt cannot cure either. Greptile was not run."
   ],
   "files_changed": [
     "skills/desk-gateway/SKILL.md",

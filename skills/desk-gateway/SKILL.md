@@ -116,16 +116,16 @@ already holds it; you never supply one (PD-4).
 
 `swcstudiospace/agent-substrate` was not readable from this seat (GitHub 404). Substrate
 sentences below come from the history digest of main `feb597f` (`git log --stat` since 8 Oct
-2026). A path is a path that commit's stat lists. The file was not opened. Where the digest
-states a behavior and does not print an environment-variable name, the desk task's name is
-given beside the SHA.
+2026). A path is a path that commit's stat lists. The file was not opened, so substrate
+sentences below are digest-only and unverified against the source. Where the digest does not
+print an environment-variable or field name, none is given: do not invent, set, or pass one.
 
 Two caches sit in front of a brief.
 
 | Cache | Where | What a seat does |
 |---|---|---|
 | Gateway | `services/desk-gateway/src/desk_gateway/tools/core.py` `brief`: in-process, `BRIEF_TTL_SEC` 300. A hit adds `cached: true`. `refresh: true` skips it. A substrate error is not cached. The same function gathers `Substrate.brief` and `memory_recall` | Pass `refresh: true` after a retain you need in the same turn |
-| Substrate | `40890e4` (PR #64): identical concurrent misses share one load; stale-while-revalidate for the brief is shadow by default. Stat: `packages/mcp-server/src/cache.ts`. Desk-task flag name: `SUBSTRATE_CACHE_SWR` | Do not set the flag. Shadow keeps the previous answer. Do not retry a slow brief to help the fill: a waiter whose budget is spent starts no load (`40890e4` message) |
+| Substrate | `40890e4` (PR #64): identical concurrent misses share one load; stale-while-revalidate for the brief is shadow by default. Stat: `packages/mcp-server/src/cache.ts`. No flag name is printed in the digest | Do not invent or set a flag. Shadow keeps the previous answer. Do not retry a slow brief to help the fill: a waiter whose budget is spent starts no load (`40890e4` message) |
 
 `Substrate.brief` in `services/desk-gateway/src/desk_gateway/upstreams.py` POSTs
 `{repo, graph_id, surface: grok-bot}` to `/brief` and returns the brief string only.
@@ -134,19 +134,18 @@ What `40890e4` added, and what `desk_brief` does with it:
 
 - A compact, state-carrying brief profile for the Grok Bot, shadow by default, plus an
   estimated-spend SLI. Stat: `packages/mcp-server/src/brief-profile.ts`,
-  `packages/mcp-server/src/brief.ts`. Desk-task names: `profile` `full|compact`,
-  `SUBSTRATE_BRIEF_PROFILE`. The digest does not print those strings and does not name an
+  `packages/mcp-server/src/brief.ts`. No profile field name or values are printed in the
+  digest, which also does not name an
   enforce surface list. The desk schema has no `profile`. Do not call a desk brief compact
   or full. A suddenly short brief is unverified, not "nothing is stored".
 - A warm own-bank recall snapshot the brief reads from the cache only, off by default. Stat:
-  `packages/mcp-server/src/recall-snapshot.ts`. Desk-task flag: `SUBSTRATE_BRIEF_RECALL`.
+  `packages/mcp-server/src/recall-snapshot.ts`. No flag name is printed in the digest.
   Gateway recall still runs inside `core.brief` while that snapshot stays off. An empty
   `substrate.brief` with a populated `recall` is a recall. An empty `recall` with no `reason`
   is unknown, not "no memories".
 - A read-only Hindsight inventory, named in the same commit. Stat:
-  `packages/mcp-server/src/hindsight-inventory.ts`. Desk-task flag:
-  `SUBSTRATE_HINDSIGHT_INVENTORY`. The digest does not print a default for the inventory
-  flag. A missing inventory is not an empty bank list. Configured banks past a truncated
+  `packages/mcp-server/src/hindsight-inventory.ts`. No flag name or default for the inventory
+  is printed in the digest. A missing inventory is not an empty bank list. Configured banks past a truncated
   listing are not "missing" (`40890e4` Greptile note).
 - A brief too large to cache is composed once, and the fallback text does not carry recall.
   The shadow stale probe does not delay a completed answer. Recall is counted included only
@@ -189,8 +188,9 @@ warns once; enforce links only approved skills and never unlinks). Stat:
 `packages/projector/src/skills-governance.ts`. Those MCP names are not on
 `contracts/tool-rosters/_core.yaml`. Calling them on the desk endpoint is an unknown tool (§1).
 
-`omp-sessions` is not named anywhere in that digest. The desk task records it as a read-only
-Hindsight bank: 68 omp session digests, one document per session, tagged by repo and date.
+`omp-sessions` is not named anywhere in that digest, and this seat did not re-count or read it:
+its contents, document count, per-session shape, and any repo/date tagging are **unverified**
+and are not asserted here.
 `memory_recall` in `core.py` searches `ctx.seat.memory_own` and, when `include_shared` is
 true, `ctx.seat.memory_shared`. It has no bank argument, so it does not search
 `omp-sessions`. A miss there is not "no such session". Do not retain into that bank.

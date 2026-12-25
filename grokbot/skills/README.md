@@ -27,23 +27,31 @@ A copy already saved in Grok Bot is a mirror. A fix is a pull request against th
 
 While `pending` is true, the file exists on `ref` and not on `default_branch`. Re-save from `ref` only to try the draft. After the pull request merges, re-save again from `default_branch` and treat that as the source.
 
+When `pending` is false and `pending_pr` is set, the path is already on `default_branch` and that open draft changes the file: re-save from `default_branch` for the standing copy, and from the draft branch only to try the unmerged text. This is the `index.json` note, restated so README and index cannot disagree.
+
+Exception: `desk-substrate` below is `pending: true` on `bot-00-programming-lead/desk-substrate-memory-skills` ([pull request 230](https://github.com/swcstudiospace/programming-desk/pull/230)), and its receipt records G-1 FAIL (`skills/**` is owned by `bot-06-quality-security`, not the `bot-00` branch author) and G-2 FAIL (`approved_by` missing): **not merge-ready. Do not re-save it from that ref as a standing or approved skill** until `bot-06-quality-security` owns/approves the `skills/**` change and `approved_by` is recorded.
+
 ## Skills
 
 | Skill | Canonical file | Ref while pending |
 |---|---|---|
-| `ultrathink-protocol` | `swcstudiospace/claude-ultrathink` `hosts/grok-bot/ultrathink-protocol/SKILL.md` | `grokbot/ultrathink-skill-adapter`, [pull request 21](https://github.com/swcstudiospace/claude-ultrathink/pull/21) |
-| `ultrathink-off` | `hosts/grok-bot/commands/ultrathink-off/SKILL.md` in the same repository | same draft |
-| `ultrathink-on` | `hosts/grok-bot/commands/ultrathink-on/SKILL.md` | same draft |
-| `ultrathink-quick` | `hosts/grok-bot/commands/ultrathink-quick/SKILL.md` | same draft |
-| `ultrathink-skip` | `hosts/grok-bot/commands/ultrathink-skip/SKILL.md` | same draft |
-| `ultrathink-status` | `hosts/grok-bot/commands/ultrathink-status/SKILL.md` | same draft |
-| `ultrathink-track` | `hosts/grok-bot/commands/ultrathink-track/SKILL.md` | same draft |
-| `swarm-cloud-dispatch` | `swcstudiospace/agent-swarm` `grokbot/skills/swarm-cloud-dispatch/SKILL.md` | `grokbot/cursor-agents-export`, [pull request 12](https://github.com/swcstudiospace/agent-swarm/pull/12) |
-| `desk-shared-memory` | `grokbot/skills/desk-shared-memory/SKILL.md` in this repository | `bot-00-programming-lead/grokbot-skills-index`, [pull request 70](https://github.com/swcstudiospace/programming-desk/pull/70) |
-| `desk-substrate` | `grokbot/skills/desk-substrate/SKILL.md` in this repository | `bot-00-programming-lead/desk-substrate-memory-skills`, [pull request 230](https://github.com/swcstudiospace/programming-desk/pull/230) |
-| `desk-run` | `grokbot/skills/desk-run/SKILL.md` in this repository | `bot-00-programming-lead/grokbot-skills-index`, [pull request 70](https://github.com/swcstudiospace/programming-desk/pull/70) |
+| `ultrathink-protocol` | `swcstudiospace/claude-ultrathink` `hosts/grok-bot/ultrathink-protocol/SKILL.md` | `main` (`pending: false`; [pull request 21](https://github.com/swcstudiospace/claude-ultrathink/pull/21) merged) |
+| `ultrathink-plan` | `hosts/grok-bot/skills/ultrathink-plan/SKILL.md` in the same repository | `main` (`pending: false`) |
+| `ultrathink-kickoff` | `hosts/grok-bot/skills/ultrathink-kickoff/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-sync` | `hosts/grok-bot/skills/ultrathink-sync/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-ship` | `hosts/grok-bot/skills/ultrathink-ship/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-off` | `hosts/grok-bot/commands/ultrathink-off/SKILL.md` in the same repository | `main` (`pending: false`) |
+| `ultrathink-on` | `hosts/grok-bot/commands/ultrathink-on/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-quick` | `hosts/grok-bot/commands/ultrathink-quick/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-skip` | `hosts/grok-bot/commands/ultrathink-skip/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-status` | `hosts/grok-bot/commands/ultrathink-status/SKILL.md` | `main` (`pending: false`) |
+| `ultrathink-track` | `hosts/grok-bot/commands/ultrathink-track/SKILL.md` | `main` (`pending: false`) |
+| `swarm-cloud-dispatch` | `swcstudiospace/agent-swarm` `grokbot/skills/swarm-cloud-dispatch/SKILL.md` | `main` (`pending: false`; [pull request 12](https://github.com/swcstudiospace/agent-swarm/pull/12) merged) |
+| `desk-shared-memory` | `grokbot/skills/desk-shared-memory/SKILL.md` in this repository | `main` (`pending: false`; [pull request 70](https://github.com/swcstudiospace/programming-desk/pull/70) merged) |
+| `desk-substrate` | `grokbot/skills/desk-substrate/SKILL.md` in this repository | `bot-00-programming-lead/desk-substrate-memory-skills`, [pull request 230](https://github.com/swcstudiospace/programming-desk/pull/230) — `pending: true`, G-1/G-2 FAIL, **not merge-ready; do not re-save as standing** (see above) |
+| `desk-run` | `grokbot/skills/desk-run/SKILL.md` in this repository | `main` (`pending: false`; [pull request 70](https://github.com/swcstudiospace/programming-desk/pull/70) merged; `pending_pr` 224 is an open draft that changes the file — standing copy is `main`) |
 
-`desk-run` is the umbrella. It chains `ultrathink-protocol`, `desk-shared-memory` and `swarm-cloud-dispatch` into one `/desk-run` command. Its canonical file is in this repository. The other two stay in the repositories named above; this directory does not copy them.
+`desk-run` is the umbrella. It chains `ultrathink-protocol` then `ultrathink-plan`, `ultrathink-kickoff`, `ultrathink-sync` and `ultrathink-ship`, with `desk-shared-memory` context and `swarm-cloud-dispatch` dispatch, into one `/desk-run` (or `/ultrathink`) command; inside it, pstack skills run beside any `/gsd-*` command per the stage mapping in `grokbot/skills/desk-run/SKILL.md` §5 (discuss/plan/execute/review). Its canonical file is in this repository. The others stay in the repositories named above; this directory does not copy them. No removal of the `ultrathink-plan`/`-kickoff`/`-sync`/`-ship` entry points is intended.
 
 ## What is checked in here
 

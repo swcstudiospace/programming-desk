@@ -28,8 +28,9 @@ Need substrate behavior?
 Tool names on the desk roster are unchanged. `swcstudiospace/agent-substrate` returned GitHub 404
 from this seat. Every substrate sentence cites a commit in the history digest of main `feb597f`
 (`git log --stat` since 8 Oct 2026). A path is a path that commit's stat lists. The file was not
-opened. Where the digest states a behavior and does not print a flag name, the desk task's name
-is written beside the SHA. Gateway sentences cite files opened in this repository.
+opened, so substrate sentences below are digest-only and unverified against the source. Where
+the digest does not print a flag or field name, none is given: do not invent, set, or pass one.
+Gateway sentences cite files opened in this repository.
 
 ---
 
@@ -40,10 +41,10 @@ is written beside the SHA. Gateway sentences cite files opened in this repositor
 | Piece | What `40890e4` states | Seat consequence |
 |---|---|---|
 | Single-flight | Identical concurrent misses share one load. A waiter whose budget is spent starts no load. Stat: `packages/mcp-server/src/cache.ts` | Do not retry a slow brief to help the fill |
-| Stale-while-revalidate | Shadow by default for the brief. The shadow stale probe does not delay a completed answer. Same stat. Desk-task flag: `SUBSTRATE_CACHE_SWR` | Do not set the flag. A shadow answer is the previous brief |
-| Brief profile | Compact, state-carrying profile for the Grok Bot, shadow by default, with an estimated-spend SLI. Stat: `packages/mcp-server/src/brief-profile.ts`. Desk-task names: `profile` `full|compact`, `SUBSTRATE_BRIEF_PROFILE`. The digest does not print those strings | `desk_brief` accepts `graph_id`, `task_id`, `refresh` only. Do not call the result compact or full |
-| Recall snapshot | Warm own-bank snapshot the brief reads from the cache only, off by default. Stat: `packages/mcp-server/src/recall-snapshot.ts`. Desk-task flag: `SUBSTRATE_BRIEF_RECALL` | Gateway recall still runs. An empty substrate string is not an empty recall |
-| Inventory | Read-only Hindsight inventory. Stat: `packages/mcp-server/src/hindsight-inventory.ts`. Desk-task flag: `SUBSTRATE_HINDSIGHT_INVENTORY`. The digest does not print that flag's default. Banks past a truncated listing are not reported missing | A missing inventory is not an empty bank list |
+| Stale-while-revalidate | Shadow by default for the brief. The shadow stale probe does not delay a completed answer. Same stat. No flag name is printed in the digest | Do not invent or set a flag. A shadow answer is the previous brief |
+| Brief profile | Compact, state-carrying profile for the Grok Bot, shadow by default, with an estimated-spend SLI. Stat: `packages/mcp-server/src/brief-profile.ts`. No profile field name or values are printed in the digest | `desk_brief` accepts `graph_id`, `task_id`, `refresh` only. Do not call the result compact or full |
+| Recall snapshot | Warm own-bank snapshot the brief reads from the cache only, off by default. Stat: `packages/mcp-server/src/recall-snapshot.ts`. No flag name is printed in the digest | Gateway recall still runs. An empty substrate string is not an empty recall |
+| Inventory | Read-only Hindsight inventory. Stat: `packages/mcp-server/src/hindsight-inventory.ts`. No flag name or default is printed in the digest. Banks past a truncated listing are not reported missing | A missing inventory is not an empty bank list |
 | Oversized brief | Composed once. Fallback text does not carry recall. Same commit message | A short fallback is not the recall you just wrote |
 
 The gateway cache is separate. `brief` in `services/desk-gateway/src/desk_gateway/tools/core.py`
@@ -77,9 +78,10 @@ run a restore, a reclaim, or the canary.
 `desk_memory_recall` searches the banks on the seat token (`core.py`: `memory_own`, plus
 `memory_shared` when `include_shared` is true). There is no bank argument.
 
-`omp-sessions` is not named in the history digest through `feb597f`. The desk task records it
-as a read-only Hindsight bank of omp session digests: one document per session, tagged by repo
-and date, 68 documents. This seat did not re-count it. There is no substrate path to cite.
+`omp-sessions` is not named in the history digest through `feb597f`, and this seat did not
+re-count or read the bank (`desk_memory_recall` has no bank argument). Its contents, document
+count, per-session shape, and any repo/date tagging are therefore **unverified** and are not
+asserted here. There is no substrate path to cite.
 
 - Do not retain into it. Retain still requires `receipt_path` or `source` and still writes the
   seat bank (`skills/hindsight-memory`).
@@ -133,4 +135,4 @@ A skill still enters a seat's default set only by a reviewed pull request,
 | Desk tool names and arguments stay the roster schema | G-4 | Substrate fields the gateway does not forward are not desk arguments |
 | Unopened substrate files are cited as commit stats | G-2, PD-1 | `40890e4`, `a735372`, `1e5e719`, `6e0dfd4`, and `feb597f` are the source. A stat path is not a file this seat read |
 | No migrate, drill, or skill approve from a seat | PD-5 | Those are operator actions in `feb597f` and `6e0dfd4`, not roster tools |
-| `omp-sessions` is not a write | PD-2 | The desk task records it as a read-only recall source. The digest does not name a writer |
+| `omp-sessions` is not a write | PD-2 | There is no desk bank argument to write to it, and the digest names no writer. Its contents/count/tagging are unverified |

@@ -55,15 +55,15 @@ substrate brief and a recall, so an empty substrate string is not an empty recal
 `error` inside the result is still a failed lookup. An empty recall with no `reason` is unknown,
 not "nothing is stored".
 
-`40890e4` (PR #64) is the substrate side. Identical concurrent misses share one load
-(`packages/mcp-server/src/cache.ts`). Stale-while-revalidate for the brief is shadow by default;
-the desk task names the flag `SUBSTRATE_CACHE_SWR`. A compact profile for the Grok Bot is also
-shadow by default (`packages/mcp-server/src/brief-profile.ts`; desk-task names `profile`
-`full|compact` and `SUBSTRATE_BRIEF_PROFILE`). An own-bank recall snapshot is off by default
-(`packages/mcp-server/src/recall-snapshot.ts`; desk-task flag `SUBSTRATE_BRIEF_RECALL`). A
-read-only Hindsight inventory is in the same commit
-(`packages/mcp-server/src/hindsight-inventory.ts`; desk-task flag
-`SUBSTRATE_HINDSIGHT_INVENTORY`). Do not set those flags. Do not describe the desk brief as
+`40890e4` (PR #64) is the substrate side (digest only; file not opened). Identical concurrent
+misses share one load (`packages/mcp-server/src/cache.ts`). Stale-while-revalidate for the
+brief is shadow by default; no flag name is printed in the digest — do not invent or set one.
+A compact profile for the Grok Bot is also shadow by default
+(`packages/mcp-server/src/brief-profile.ts`); no profile field name or values are printed in
+the digest. An own-bank recall snapshot is off by default
+(`packages/mcp-server/src/recall-snapshot.ts`); no flag name is printed. A read-only Hindsight
+inventory is in the same commit (`packages/mcp-server/src/hindsight-inventory.ts`); no flag
+name is printed. Do not describe the desk brief as
 compact, full, or HTTP 304. `Substrate.brief`
 (`services/desk-gateway/src/desk_gateway/upstreams.py`) POSTs `/brief` and returns the brief
 string only, so the result has no etag.
@@ -80,10 +80,10 @@ chooses the banks from the seat token. There is no bank argument.
 Recall is a hint about where to look. Re-open the file or re-run the command before stating the
 fact.
 
-`omp-sessions` is a read-only Hindsight bank the desk task records as 68 omp session digests,
-one document per session, tagged by repo and date. The history digest through `feb597f` does not
-name the bank, so there is no substrate path to cite. This recall does not search it. A miss is
-not "no such session". Do not retain into it.
+`omp-sessions` is not named in the history digest through `feb597f`, and this seat did not
+re-count or read it: its contents, document count, per-session shape, and any repo/date tagging
+are **unverified** and are not asserted here. This recall does not search it (no bank argument).
+A miss is not "no such session". Do not retain into it.
 
 ## §3 desk_memory_retain
 

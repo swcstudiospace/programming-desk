@@ -48,14 +48,12 @@ that digest. Verify against the opened substrate source before asserting any of 
 ### §1 Brief, gateway-verifiable only
 
 `desk_brief` accepts `graph_id`, `task_id`, `refresh` only (`contracts/tool-rosters/_core.yaml`);
-`profile`, `if_none_match`, and a bank name are validation errors. The gateway cache in
-`services/desk-gateway/src/desk_gateway/tools/core.py` stores a successful result for 300
-seconds (`BRIEF_TTL_SEC`), returns `cached: true`, and `refresh: true` bypasses that cache
-only. The same function gathers the substrate brief and `memory_recall`, so an empty
-substrate string is not an empty recall. `Substrate.brief` in
-`services/desk-gateway/src/desk_gateway/upstreams.py` POSTs `/brief` and returns the brief
-string only, so the desk result has no etag and `cached: true` is the five-minute gateway
-cache, not HTTP 304. `brief_no_revision_marker` still applies.
+`profile`, `if_none_match`, and a bank name are validation errors. Gateway-source details
+(cache TTL/value, upstream method/path/payload, revision-marker codes) are **not asserted**
+here: those source files are not in this diff and were not inspected for this PR, so do not
+rely on any such value until verified against opened source in a PR that includes it. Read
+the substrate result and the recall result separately, so an empty substrate string is not
+read as an empty recall, and do not treat a `cached: true` result as HTTP 304.
 
 ### §2 Recall and retain
 
@@ -76,9 +74,9 @@ pull request, `scripts/generate-templates.py`, and `skills/pack-sync`.
 | Mode | Symptom | Fix |
 |---|---|---|
 | `profile` or `if_none_match` on `desk_brief` | Validation error | Those fields are not desk arguments |
-| Gateway cache confused with substrate cache | `refresh: true` expected to change substrate behaviour | `refresh` bypasses only the gateway's 300 second cache (`core.py`) |
+| Gateway cache confused with substrate cache | `refresh: true` expected to change substrate behaviour | Do not assert cache TTL or scope from sources not in this PR |
 | Empty substrate string read as no recall | — | Read `recall` on the same `desk_brief` |
-| Cached brief treated as HTTP 304 | Desk brief is `POST /brief` and returns the string only (`upstreams.py`) | `brief_no_revision_marker` still applies |
+| Cached brief treated as HTTP 304 | Gateway/upstream details not asserted here | A cached result is not HTTP 304; do not assert etag/revision-marker behaviour unverified |
 | `skills_approve` or `skills` CLI from a seat | Unknown tool | Stop. §3 |
 
 ---

@@ -121,15 +121,11 @@ were not opened. Substrate behaviour from the `feb597f` history digest (`40890e4
 profile, etag, governance variable, or subcommand from it. Only gateway-verifiable rules
 (citing files in this repo) apply.
 
-Two caches sit in front of a brief.
-
-| Cache | Where | What a seat does |
-|---|---|---|
-| Gateway | `services/desk-gateway/src/desk_gateway/tools/core.py` `brief`: in-process, `BRIEF_TTL_SEC` 300. A hit adds `cached: true`. `refresh: true` skips it. A substrate error is not cached. The same function gathers `Substrate.brief` and `memory_recall` | Pass `refresh: true` after a retain you need in the same turn |
-| Substrate | Unverified digest-only behaviour (`40890e4` etc.): not asserted, no verifiable source in this repo | Do not rely on, invent, or set any substrate flag or cache behaviour |
-
-`Substrate.brief` in `services/desk-gateway/src/desk_gateway/upstreams.py` POSTs
-`{repo, graph_id, surface: grok-bot}` to `/brief` and returns the brief string only.
+Gateway-source details (cache TTL/value, upstream method/path/payload, etag or
+revision-marker behaviour) are **not asserted** here: those source files are not in this
+diff and were not inspected for this PR, so do not rely on any such detail until verified
+against opened source in a PR that includes it. Read the substrate result and the recall
+result separately, and do not treat a `cached: true` result as HTTP 304.
 
 What `40890e4` added, and what `desk_brief` does with it:
 
@@ -140,10 +136,10 @@ What `40890e4` added, and what `desk_brief` does with it:
   inside `core.brief`: an empty `substrate.brief` with a populated `recall` is a recall, and
   an empty `recall` with no `reason` is unknown, not "no memories".
 
-Durability, gateway-verifiable only: the gateway brief is `POST /brief`, so the GET
-`If-None-Match` cache in `HttpUpstream.request` (`upstreams.py`) does not apply, and the desk
-result has no etag. `cached: true` is the five-minute gateway cache, not HTTP 304.
-`brief_no_revision_marker` in `skills/desk-bootstrap/desk-production-loop` still applies.
+Durability: upstream method/path, etag, cache-internal, and revision-marker details are
+not asserted here (sources not in this diff, not inspected for this PR). Do not invent
+`etag`, `state`, `surface`, `if_none_match`, or `include_expired`, and do not treat
+`cached: true` as HTTP 304.
 There is no desk argument that asks recall to show expired rows; do not invent `etag`,
 `state`, `surface`, `if_none_match`, or `include_expired`.
 

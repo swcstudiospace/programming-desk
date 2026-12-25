@@ -110,11 +110,11 @@ changed since.
 Recall and the brief fail open (`skills/desk-gateway` §2): an empty brief with a `reason` is not
 "no memories". Note the reason and continue without the cache.
 
-`desk_brief` already recalls while it builds the brief: `brief` in
-`services/desk-gateway/src/desk_gateway/tools/core.py` gathers the substrate brief and
-`memory_recall` together. An empty substrate string is not an empty gateway recall. Read both.
-The desk tool does not accept `profile`; a short brief is unverified, not a smaller memory.
-`skills/desk-gateway` §7 has the cache split and the etag gap on the desk result. §3 below is
+Read the substrate result and the recall result separately: an empty substrate string is
+not an empty gateway recall. Gateway-source details (cache TTL/value, upstream
+method/path/payload, etag or revision-marker behaviour) are **not asserted** here: those
+source files are not in this diff and were not inspected for this PR. The desk tool does
+not accept `profile`; a short brief is unverified, not a smaller memory. §3 below is
 still the retain contract; do not ask recall for expired rows — there is no desk argument
 for that.
 
@@ -140,9 +140,9 @@ correction with the new receipt; reflect resolves contradictions towards the new
 `omp-sessions` contents are unverified: the history digest of agent-substrate main `feb597f`
 (commits since 8 Oct 2026) does not name this bank, so there is no substrate path to cite, and
 this seat did not re-count or read it. No document count, per-session shape, or tagging is
-asserted here. `memory_recall` in
-`services/desk-gateway/src/desk_gateway/tools/core.py` searches the seat's own bank and, when
-`include_shared` is true, the shared banks on the seat token. It has no bank argument.
+asserted here. `desk_memory_recall` has no bank argument; the gateway chooses the banks
+from the seat token (gateway source details beyond the roster schema are not asserted
+here — sources not in this diff, not inspected for this PR).
 
 What a seat does:
 

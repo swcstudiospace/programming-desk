@@ -53,10 +53,12 @@ file was not opened.
 ## §1 desk_brief
 
 Call it at the start of a turn. Optional arguments are `graph_id`, `task_id` and `refresh`.
-There is no `profile` and no `if_none_match`. The gateway caches a successful brief for five
-minutes (`services/desk-gateway/src/desk_gateway/tools/core.py`, `BRIEF_TTL_SEC` 300) and marks
-a hit `cached: true`. `refresh: true` skips that cache only. The same function gathers the
-substrate brief and a recall, so an empty substrate string is not an empty recall. An upstream
+There is no `profile` and no `if_none_match`. Gateway-source details (cache TTL/value,
+upstream method/path/payload, etag or revision-marker behaviour) are **not asserted** here:
+those source files are not in this diff and were not inspected for this PR, so do not rely
+on any such detail until verified against opened source in a PR that includes it. Read the
+substrate result and the recall result separately, so an empty substrate string is not an
+empty recall. An upstream
 `error` inside the result is still a failed lookup. An empty recall with no `reason` is unknown,
 not "nothing is stored".
 
@@ -64,9 +66,8 @@ No substrate single-flight, stale-while-revalidate, brief-profile, recall-snapsh
 inventory behaviour is asserted: those `40890e4`/`a735372` claims are digest-only (upstream
 404, files not opened) with no verifiable source in this repo — do not invent or set a flag,
 profile field, or expired-row argument from them. Do not describe the desk brief as compact,
-full, or HTTP 304. `Substrate.brief`
-(`services/desk-gateway/src/desk_gateway/upstreams.py`) POSTs `/brief` and returns the brief
-string only, so the result has no etag. Longer notes are `skills/desk-substrate`.
+full, or HTTP 304, and do not assert upstream method/path, etag, or revision-marker
+behaviour from sources not in this diff. Longer notes are `skills/desk-substrate`.
 
 ## §2 desk_memory_recall
 

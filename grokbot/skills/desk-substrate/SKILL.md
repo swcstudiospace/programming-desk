@@ -36,12 +36,12 @@ Need substrate behavior?
 
 ## §1 Brief, gateway-verifiable only
 
-`desk_brief` caches a success for five minutes (`BRIEF_TTL_SEC` 300 in `core.py`).
-`refresh: true` skips that gateway cache only. `Substrate.brief` in
-`services/desk-gateway/src/desk_gateway/upstreams.py` POSTs
-`{repo, graph_id, surface: grok-bot}` and returns the brief string only, so the desk result
-has no etag and `cached: true` is not HTTP 304. `desk_brief` has no `profile` or
-`if_none_match` argument. Do not call the result compact or full.
+Gateway-source details (cache TTL/value, upstream method/path/payload, etag or
+revision-marker behaviour) are **not asserted** here: those source files are not in this
+diff and were not inspected for this PR, so do not rely on any such detail until verified
+against opened source in a PR that includes it. `desk_brief` has no `profile` or
+`if_none_match` argument, and a `cached: true` result is not HTTP 304. Do not call the
+result compact or full.
 
 ## §2 Recall
 

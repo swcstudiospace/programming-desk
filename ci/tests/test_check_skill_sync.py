@@ -11,6 +11,7 @@ while still detecting a missing core tool name and per-section body drift.
 from __future__ import annotations
 
 import importlib.util
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -72,20 +73,31 @@ def test_sections_detects_removed_heading_despite_prose_mention():
 
 
 def test_live_copy_heading_removal_is_detected_despite_prose_mention():
-    # F-74: against the live paired copies, removing a heading line from one
-    # copy must be detected even though its §N still appears in that copy's
-    # decision tree/prose. Operates on the live files, not synthetic text.
+    # F-74/F-92: against the live paired copies, removing one numbered
+    # heading line from one copy must be detected even though a §N prose
+    # mention remains. The heading to remove is derived from the parsed
+    # live headings (not from fixed prose wording) and the remaining
+    # mention is added by this test to the mutated text, so unrelated
+    # prose edits to the live file cannot break it.
     module = _load()
     desk_text = (REPO_ROOT / "skills/desk-substrate/SKILL.md").read_text(encoding="utf-8")
     grok_text = (REPO_ROOT / "grokbot/skills/desk-substrate/SKILL.md").read_text(encoding="utf-8")
-    assert module.headings(desk_text) == module.headings(grok_text)
-    assert "§2" in grok_text  # tree/prose mention that must not mask removal
-    mutated = "\n".join(
-        line for line in grok_text.splitlines() if not line.startswith("## §2 ")
-    )
-    assert "§2" in mutated  # mention remains after heading removal
+    live_headings = module.headings(grok_text)
+    assert module.headings(desk_text) == live_headings
+    assert len(live_headings) >= 2
+    num, _title = live_headings[1]
+    heading_re = re.compile(rf"^#+\s+§{re.escape(num)}\b")
+    mutated_lines = [
+        line for line in grok_text.splitlines() if not heading_re.match(line)
+    ]
+    # Setup precondition only: synthetic prose mention in the mutated text
+    # that must not mask the removal (not an assertion about live prose).
+    mutated = "\n".join(mutated_lines) + f"\nprose mention §{num} remains\n"
+    assert f"§{num}" in mutated
+    assert module.headings(mutated) == [h for h in live_headings if h[0] != num]
     assert module.headings(mutated) != module.headings(desk_text)
     assert module.sections(mutated) != module.sections(desk_text)
+    assert num not in module.sections(mutated)
 
 
 def test_body_sections_detects_rule_drift_in_one_copy():

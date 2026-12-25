@@ -15,7 +15,9 @@ substrate address.
 Sync: `skills/desk-substrate/SKILL.md` is the desk copy of this skill. Edit both copies in
 the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
-(number, title), `desk_*` tool names, or per-section body rules drift apart.
+(number, title), `desk_*` tool names, or per-section body rules drift apart. That guard was
+not executed for this head in the shell-disabled CI session, so paired-copy drift is
+unproven until it is run before merge.
 
 `swcstudiospace/agent-substrate` was not readable (GitHub 404) and its files were not opened.
 Behaviour from the `feb597f` history digest (`40890e4`, `a735372`, `1e5e719`, `6e0dfd4`,
@@ -51,7 +53,8 @@ the result compact or full.
 (`contracts/tool-rosters/_core.yaml`); `desk_memory_retain` likewise takes no bank argument
 there and still requires `receipt_path` or `source` (`skills/hindsight-memory`). Which banks
 gateway recall searches is **not asserted** here: gateway source is not in this diff and was
-not inspected for this PR. `omp-sessions` contents, count, shape, and tagging are unverified
+not inspected for this PR. Whether recall searches `omp-sessions` is likewise **not
+asserted** here. `omp-sessions` contents, count, shape, and tagging are unverified
 and are not asserted here. Do not retain into `omp-sessions`.
 
 ## §3 Skill lifecycle

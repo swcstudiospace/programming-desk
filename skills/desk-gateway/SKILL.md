@@ -133,9 +133,11 @@ What `40890e4` added, and what `desk_brief` does with it:
   or oversized-brief behaviour is asserted (`40890e4` digest only; files not opened, upstream
   404). The desk schema has no `profile`: do not call a desk brief compact or full, and a
   suddenly short brief is unverified — record it in `unverified` and do not infer what
-  is or is not stored from its length. Gateway recall still runs
-  inside `core.brief`: an empty `substrate.brief` with a populated `recall` is a recall, and
-  an empty `recall` with no `reason` is unknown, not "no memories".
+  is or is not stored from its length. Whether gateway recall runs inside any particular
+  gateway path is **not asserted** here: gateway source (`core.py`) is not in this diff and
+  was not inspected for this PR. An empty `substrate.brief` with a populated `recall` is a
+  populated recall result, and an empty `recall` with no `reason` is unknown, not
+  "no memories".
 
 Durability: upstream method/path, etag, cache-internal, and revision-marker details are
 not asserted here (sources not in this diff, not inspected for this PR). Do not invent

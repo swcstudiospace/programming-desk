@@ -15,9 +15,9 @@ keeping. Writable banks: `pd-<seat>` is yours; `pd-desk` is shared, written by L
 QUALITY, read by all; `pd-lead-reports` is LEAD's. `omp-sessions` contents are unverified
 (not named in the substrate digest; no count, per-session shape, or tagging is asserted).
 The gateway picks the banks from the seat token, so `desk_memory_recall` does not take a
-bank name and does not search
-`omp-sessions`. A weekly `reflect` prunes the writable banks into mental models without your
-involvement.
+bank name, and whether it searches `omp-sessions` is **not asserted** here (gateway source
+is not in this diff and was not inspected for this PR). A weekly `reflect` prunes the
+writable banks into mental models without your involvement.
 
 **Retain is refused without `receipt_path` or `source`.** That is the whole discipline in one
 schema rule: memory holds what was verified or where it was read, never what was believed.
@@ -54,7 +54,7 @@ useless line, and the audit event still records that one was sent.
 | `pd-<seat>` | The seat | The seat | Own decisions, environment facts, verified commands, review risks |
 | `pd-desk` | LEAD, QUALITY | All seats | Team-wide facts: hosts, conventions, standing decisions, gate outcomes worth remembering |
 | `pd-lead-reports` | LEAD | LEAD | Dispatch and report history |
-| `omp-sessions` | Not a desk seat. Do not retain into it | Not via `desk_memory_recall` (no bank argument) | Unverified: not named in the digest and not re-counted/read here; no contents, count, per-session shape, or tagging claimed |
+| `omp-sessions` | Not a desk seat. Do not retain into it | Whether `desk_memory_recall` searches it is not asserted (no bank argument; gateway source not inspected) | Unverified: not named in the digest and not re-counted/read here; no contents, count, per-session shape, or tagging claimed |
 
 Your endpoint writes to your own bank only; the gateway derives the bank from the seat token, so
 there is no argument to get wrong. A fact that belongs to the team goes to LEAD or QUALITY with
@@ -150,8 +150,9 @@ What a seat does:
   with a receipt path. A session digest is not a retain.
 - Do not pass a bank name. The schema has no bank argument, and an extra argument is refused
   (`skills/desk-gateway` §1).
-- A miss in `pd-<seat>` or `pd-desk` does not mean the session never happened. It means this
-  tool did not search `omp-sessions`. Say that when the question is about an omp session.
+- A miss in `pd-<seat>` or `pd-desk` does not mean the session never happened. Whether this
+  tool searches `omp-sessions` is **not asserted** here (gateway source not inspected).
+  Say that when the question is about an omp session.
 - No substrate inventory or recall-snapshot behaviour is asserted (digest-only `40890e4`;
   upstream 404, files not opened) — do not invent or set a flag for either. A hit that later
   arrives inside a brief is still a hint. Open the repo and the date it names before claiming
@@ -202,7 +203,7 @@ The second satisfies the schema with a fake source and retains nothing useful. I
 | Acting on recall | Claim rests on an old receipt | Re-run or re-open before claiming (PD-1) |
 | Empty brief read as "nothing known" | Fail-open reason ignored | Check `reason`; continue uncached |
 | Stale fact left standing | Brief keeps repeating it | Retain the correction with the new receipt |
-| `omp-sessions` miss read as "no such session" | The question was about omp and only `pd-*` was searched | Say the desk recall did not search that bank. §6 |
+| `omp-sessions` miss read as "no such session" | The question was about omp; whether recall searches that bank is not asserted | Say whether desk recall searches that bank is not asserted. §6 |
 | Retain aimed at `omp-sessions` | Extra bank argument, or a digest stored in `pd-<seat>` | Refused, or stored in the wrong bank. Do not write it |
 
 ---

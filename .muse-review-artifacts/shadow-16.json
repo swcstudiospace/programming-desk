@@ -1,0 +1,6 @@
+{
+  "status": "stale-placeholder",
+  "verdict": null,
+  "do_not_rely": true,
+  "note": "Stale tombstone carried in PR 230 diff, against reviewed head e19d87aa31850f356567d2423e51ef87abbb7708. The full round-16 panel verdict formerly in this file is removed by this tombstone so no verdict, score or signature is committed to the repository. Review output is transient and must not be committed. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-16.json) before any cured merge."
+}

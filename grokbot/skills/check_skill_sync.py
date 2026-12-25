@@ -83,9 +83,12 @@ def body_sections(text):
     # Map each §N to its normalised body (heading line plus text up to the
     # next numbered heading or the first following unnumbered heading, so a
     # desk-only section after the last numbered section is not compared).
-    # Whitespace is collapsed and the audience path prefix is normalised, so
-    # re-wrapping or `grokbot/skills/` vs `skills/` references do not fail;
-    # any sentence-level rule change inside a section does (F-84).
+    # Whitespace is collapsed, the audience path prefix is normalised, and
+    # the heading level (leading hashes) is stripped, so `### §1 ...` in one
+    # copy vs `## §1 ...` in the other does not fail while a retitled heading
+    # still differs (F-125); re-wrapping or `grokbot/skills/` vs `skills/`
+    # references do not fail; any sentence-level rule change inside a
+    # section does (F-84).
     matches = list(_HEADING_RE.finditer(text))
     bodies = {}
     for i, match in enumerate(matches):
@@ -98,6 +101,8 @@ def body_sections(text):
             line for line in chunk.splitlines() if line.strip() != "---"
         )
         chunk = chunk.replace("grokbot/skills/", "skills/")
+        # Strip the heading level so ### §N and ## §N normalise alike (F-125).
+        chunk = re.sub(r"^#{1,6}\s+", "", chunk, count=1)
         bodies[match.group(1)] = " ".join(chunk.split())
     return bodies
 

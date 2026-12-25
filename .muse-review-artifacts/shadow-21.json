@@ -1,0 +1,403 @@
+{
+  "briefHash": "85320300274745d9556a5cadc88de1116a72f35f2df6e038a05e08dc6ec5bae2",
+  "verdict": {
+    "briefHash": "85320300274745d9556a5cadc88de1116a72f35f2df6e038a05e08dc6ec5bae2",
+    "repo": "swcstudiospace/programming-desk",
+    "pr": 230,
+    "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+    "round": 21,
+    "score": {
+      "score": 0,
+      "rubricVersion": "v2",
+      "openBlockers": 0,
+      "openMajors": 5,
+      "openMinors": 2,
+      "openNits": 0,
+      "minorDeduction": 1,
+      "caps": [],
+      "missingStages": [
+        "incumbent"
+      ],
+      "stagesComplete": false
+    },
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "grokbot/skills/check_skill_sync.py body_sections() includes the heading line verbatim, but skills/desk-substrate/SKILL.md uses ### section headings while grokbot/skills/desk-substrate/SKILL.md uses ##",
+        "body": "grokbot/skills/check_skill_sync.py body_sections() includes the heading line verbatim, but skills/desk-substrate/SKILL.md uses ### section headings while grokbot/skills/desk-substrate/SKILL.md uses ## section headings, so normalised bodies deterministically differ and check_skill_sync.py plus ci/tests/test_check_skill_sync.py test_live_paired_copies_pass/test_live_paired_copies_body_sections_match will fail on the live pair",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "Diff commits .muse-review-artifacts/shadow-1.json through shadow-19.json, each stating verdict=null/do_not_rely=true and must be deleted/not merged as a carried artifact before any cured merge, plus s",
+        "body": "Diff commits .muse-review-artifacts/shadow-1.json through shadow-19.json, each stating verdict=null/do_not_rely=true and must be deleted/not merged as a carried artifact before any cured merge, plus shadow-20.json containing a full stale round-20 verdict with internal headSha e12063116b1450c15abef3d9651f68214eb74b96, signature and briefHash; merging commits transient stale CI artifacts contrary to their own instructions",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "Receipt .receipts/bot-00-programming-lead/desk-substrate-memory-skills.json files_changed lists 32 paths and claims completeness but omits .muse-review-artifacts/shadow-20.json present in the diff (33",
+        "body": "Receipt .receipts/bot-00-programming-lead/desk-substrate-memory-skills.json files_changed lists 32 paths and claims completeness but omits .muse-review-artifacts/shadow-20.json present in the diff (33 files total), and its notes cite superseded heads rather than reviewed head bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-4",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "Receipt self-blocks merge: merge_ready=false, merge_blocked=true, approved_by=null, approvals=[], loop_acks=[]; G-1 FAIL because skills/** is owned by bot-06-quality-security but edited from bot-00 br",
+        "body": "Receipt self-blocks merge: merge_ready=false, merge_blocked=true, approved_by=null, approvals=[], loop_acks=[]; G-1 FAIL because skills/** is owned by bot-06-quality-security but edited from bot-00 branch and G-2 FAIL for missing approved_by, so merging as-is bypasses ownership and independent-approval gates",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-5",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "Receipt admits grokbot/skills/check_skill_sync.py, ci/tests/test_check_skill_sync.py, run_all and G-3 were not executed for this head and the recorded G-3 PASS covers only the original 11 files, not t",
+        "body": "Receipt admits grokbot/skills/check_skill_sync.py, ci/tests/test_check_skill_sync.py, run_all and G-3 were not executed for this head and the recorded G-3 PASS covers only the original 11 files, not the full diff including shadow-20.json, check_skill_sync.py and its test, so secret-scan and sync-guard evidence for this head is unproven",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-6",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "grokbot/skills/check_skill_sync.py"
+        },
+        "title": "check_skill_sync.py body_sections() truncates each numbered section at the first following unnumbered heading, and tools() only scans the truncated bodies. The same functions back ci/tests/test_check_",
+        "body": "check_skill_sync.py body_sections() truncates each numbered section at the first following unnumbered heading, and tools() only scans the truncated bodies. The same functions back ci/tests/test_check_skill_sync.py live-copy assertions. An attacker can therefore append an unnumbered heading at the end of a section in the grokbot copy, place divergent instructions after it before the next numbered heading, and both the script and its tests still pass.\n\nChain: 1. Insert '## Appendix' (unnumbered) at the end of e.g. grokbot desk-substrate §1, keeping the preceding §1 text identical to the desk copy. 2. Add poisoned seat instructions (e.g. retain without receipt_path/source, bypass gateway redaction) after that heading, before §2. 3. headings()/sections() are unchanged, tools() ignores the truncated tail, and body_sections() compares only the identical pre-appendix text, so check_skill_sync.py and test_live_paired_copies_* pass. 4. Lead re-saves the grokbot copy into the account-wide Grok Bot skill library per grokbot/skills/README.md, distributing the undetected divergent instructions to all seats.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: grokbot/skills/README.md states the grokbot copy is re-saved account-wide and that check_skill_sync.py is the guard against paired-copy drift; ci/tests/test_check_skill_sync.py live-copy tests call the same body_sections()/tools() functions rather than an independent comparison.\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-7",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "bd68c8bf655bd5db2e12abec2da45d081e86897f",
+        "kind": "security",
+        "severity": "minor",
+        "provenance": "panel:security",
+        "location": {
+          "path": "ci/tests/test_check_skill_sync.py"
+        },
+        "title": "The receipt records that the ownership gate did not flag grokbot/** for bot-00 and that the G-3 secret scan covered only the original 11 files, explicitly not grokbot/skills/check_skill_sync.py or ci/",
+        "body": "The receipt records that the ownership gate did not flag grokbot/** for bot-00 and that the G-3 secret scan covered only the original 11 files, explicitly not grokbot/skills/check_skill_sync.py or ci/tests/test_check_skill_sync.py in the final 32-file diff. The added test both exec-modules check_skill_sync.py (_load) and runs it via subprocess in test_live_paired_copies_pass, so code in that unscanned, ownership-ungated path executes under pytest in CI.\n\nChain: 1. Author path grokbot/skills/check_skill_sync.py is not listed as foreign in the recorded G-1 check_ownership output, unlike skills/**. 2. Recorded G-3 PASS is admitted in the receipt to cover only the original 11 files and not this script or its test, so secret/malware scanning evidence for the executable is missing. 3. test_live_paired_copies_pass runs [sys.executable, SCRIPT] and other tests exec_module(SCRIPT) during CI pytest. 4. Malicious code added to check_skill_sync.py (indistinguishable in location from this benign guard) therefore reaches CI runner execution without the ownership/secret gates that stopped skills/**, enabling CI credential/runner compromise.",
+        "evidence": "AI-derived finding; severity set by the driver's ceiling enforcement; claimed corroboration \"Second independent signal: .receipts/bot-00-programming-lead/desk-substrate-memory-skills.json records both the G-1 output that grokbot/** was not listed as foreign and the G-3 admission that the recorded pass covered only 11 files, not check_skill_sync.py or its test, in the final 32-file diff.\" is not driver-verifiable and does not lift the ceiling",
+        "disposition": {
+          "status": "open",
+          "round": 21
+        },
+        "roundRaised": 21,
+        "rubricVersion": "v2"
+      }
+    ],
+    "stageRuns": [
+      {
+        "stage": "kb-context",
+        "status": "ran",
+        "detail": "8 parts across 11 files"
+      },
+      {
+        "stage": "ember",
+        "status": "ran",
+        "detail": "score 1 confidence 0.92"
+      },
+      {
+        "stage": "claude",
+        "status": "failed",
+        "detail": "claude review failed (exit 127): env: ‘claude’: No such file or directory"
+      },
+      {
+        "stage": "security",
+        "status": "ran",
+        "detail": "2 trio findings"
+      },
+      {
+        "stage": "sca",
+        "status": "ran",
+        "detail": "no dependency manifest or lockfile changes"
+      },
+      {
+        "stage": "opengrep",
+        "status": "ran",
+        "detail": "0 finding(s) from 0 match(es) on added lines (11 file(s) scanned, engine cache)"
+      },
+      {
+        "stage": "ai-security",
+        "status": "ran",
+        "detail": "2 AI finding(s) after ceiling enforcement via muse-ember muse-ember-1.1"
+      },
+      {
+        "stage": "adversary",
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/programming-desk/programming-desk (cwd default)\nmuse: warning: rules file at /home/runner/work/programming-desk/programming-desk/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project)"
+      }
+    ],
+    "panelComplete": false,
+    "gateEligible": false,
+    "enforcement": {
+      "stages": [
+        {
+          "stage": "sca",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "opengrep",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "aiSecurity",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "trex",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "panel",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        }
+      ]
+    },
+    "synthesisAt": 1798196208246,
+    "signature": "708e90d6cff7367983b1148433938180f54276b9b2b2f45eed4a8b7d3923705e"
+  },
+  "panelScore": {
+    "score": 0,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 5,
+    "openMinors": 2,
+    "openNits": 0,
+    "minorDeduction": 1,
+    "caps": [],
+    "missingStages": [
+      "incumbent"
+    ],
+    "stagesComplete": false
+  },
+  "incumbentScore": {
+    "score": 0,
+    "rubricVersion": "v2",
+    "openBlockers": 1,
+    "openMajors": 4,
+    "openMinors": 2,
+    "openNits": 0,
+    "minorDeduction": 1,
+    "caps": [],
+    "missingStages": [],
+    "stagesComplete": true
+  },
+  "incumbentStageRuns": [
+    {
+      "stage": "incumbent",
+      "status": "ran"
+    },
+    {
+      "stage": "sca",
+      "status": "ran",
+      "detail": "no dependency manifest or lockfile changes"
+    },
+    {
+      "stage": "opengrep",
+      "status": "ran",
+      "detail": "0 finding(s) from 0 match(es) on added lines (33 file(s) scanned, engine cache)"
+    },
+    {
+      "stage": "ai-security",
+      "status": "ran",
+      "detail": "2 AI finding(s) after ceiling enforcement via muse-ember muse-ember-1.1"
+    }
+  ],
+  "diff": {
+    "agreed": [],
+    "panelOnly": [
+      "ci/tests/test_check_skill_sync.py|security|The receipt records that the ownership gate did not flag grokbot/** for bot-00 and that the G-3 secret scan covered only",
+      "grokbot/skills/check_skill_sync.py|security|check_skill_sync.py body_sections() truncates each numbered section at the first following unnumbered heading, and tools",
+      "|correctness|Diff commits .muse-review-artifacts/shadow-1.json through shadow-19.json, each stating verdict=null/do_not_rely=true and",
+      "|correctness|Receipt .receipts/bot-00-programming-lead/desk-substrate-memory-skills.json files_changed lists 32 paths and claims comp",
+      "|correctness|Receipt admits grokbot/skills/check_skill_sync.py, ci/tests/test_check_skill_sync.py, run_all and G-3 were not executed ",
+      "|correctness|Receipt self-blocks merge: merge_ready=false, merge_blocked=true, approved_by=null, approvals=[], loop_acks=[]; G-1 FAIL",
+      "|correctness|grokbot/skills/check_skill_sync.py body_sections() includes the heading line verbatim, but skills/desk-substrate/SKILL.m"
+    ],
+    "incumbentOnly": [
+      ".muse-review-artifacts/shadow-1.json|correctness|Diff commits .muse-review-artifacts/shadow-1.json through shadow-19.json, each with verdict=null/do_not_rely=true statin",
+      ".muse-review-artifacts/shadow-20.json|correctness|Diff also commits .muse-review-artifacts/shadow-20.json containing a full stale round-20 panel verdict (score, findings,",
+      ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json|security|Merging this head as-is lands bot-00 edits to bot-06-owned skills/** with no independent approval and no secret-scan/gua",
+      ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json|security|Receipt self-blocks merge (merge_blocked=true, merge_ready=false, approved_by=null, approvals=[]) and records G-1 FAIL b",
+      ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json|test-quality|Receipt admits grokbot/skills/check_skill_sync.py, ci/tests/test_check_skill_sync.py and the G-3/run_all gate were not e",
+      "grokbot/skills/check_skill_sync.py|correctness|grokbot/skills/check_skill_sync.py body_sections() includes the heading line verbatim in the normalised chunk (preservin",
+      "grokbot/skills/check_skill_sync.py|security|The new drift guard is blind to frontmatter/intro and to everything after the first unnumbered heading following a numbe"
+    ]
+  },
+  "perLens": [
+    {
+      "lens": "kb-context",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "ember",
+      "raised": 5,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "claude",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "security",
+      "raised": 2,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "adversary",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    }
+  ],
+  "spend": {
+    "runId": "ci-swcstudiospace/programming-desk-230-bd68c8bf655b",
+    "phase": "panel-shadow",
+    "estimatedTokens": 96500
+  }
+}

@@ -141,6 +141,17 @@ def test_body_sections_detects_rule_drift_in_one_copy():
     )
 
 
+def test_body_sections_ignores_heading_level():
+    # F-125: ### §N in one copy vs ## §N in the other must normalise alike
+    # (live desk-substrate pair), while a retitled heading still differs.
+    module = _load()
+    desk = "### §1 Brief\nBody text.\n### §2 Recall\nMore text.\n"
+    grok = "## §1 Brief\nBody text.\n## §2 Recall\nMore text.\n"
+    assert module.body_sections(desk) == module.body_sections(grok)
+    retitled = grok.replace("## §1 Brief", "## §1 Different")
+    assert module.body_sections(desk) != module.body_sections(retitled)
+
+
 def test_live_paired_copies_body_sections_match():
     # F-84: against the live files, both pairs carry identical normalised
     # per-section bodies, not only identical headings and tools.

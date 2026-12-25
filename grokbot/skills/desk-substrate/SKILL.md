@@ -16,8 +16,9 @@ Sync: `skills/desk-substrate/SKILL.md` is the desk copy of this skill. Edit both
 the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
 (number, title), `desk_*` tool names, or per-section body rules drift apart. That guard was
-not executed for this head in the shell-disabled CI session, so paired-copy drift is
-unproven until it is run before merge.
+not executed for this head in the shell-disabled CI session, and neither was
+`ci/tests/test_check_skill_sync.py` (incl. its live paired-copy tests), so paired-copy
+drift is unproven until they are run before merge.
 
 `swcstudiospace/agent-substrate` was not readable (GitHub 404) and its files were not opened.
 Behaviour from the `feb597f` history digest (`40890e4`, `a735372`, `1e5e719`, `6e0dfd4`,

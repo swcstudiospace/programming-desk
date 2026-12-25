@@ -16,8 +16,9 @@ Sync: `skills/desk-shared-memory/SKILL.md` is the desk copy of this skill. Edit 
 in the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
 (number, title), `desk_*` tool names, or per-section body rules drift apart. That guard was
-not executed for this head in the shell-disabled CI session, so paired-copy drift is
-unproven until it is run before merge.
+not executed for this head in the shell-disabled CI session, and neither was
+`ci/tests/test_check_skill_sync.py` (incl. its live paired-copy tests), so paired-copy
+drift is unproven until they are run before merge.
 
 ```
 Need desk context?

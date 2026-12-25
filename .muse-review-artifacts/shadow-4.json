@@ -1,0 +1,322 @@
+{
+  "briefHash": "41c00929bb92ca65e5faa576f6c715e397dca7a1e9dac64719d7476e115260b2",
+  "verdict": {
+    "briefHash": "41c00929bb92ca65e5faa576f6c715e397dca7a1e9dac64719d7476e115260b2",
+    "repo": "swcstudiospace/programming-desk",
+    "pr": 230,
+    "headSha": "116bc4cbedebf22757c6ef7284af530a90ade847",
+    "round": 4,
+    "score": {
+      "score": 2,
+      "rubricVersion": "v2",
+      "openBlockers": 0,
+      "openMajors": 3,
+      "openMinors": 0,
+      "openNits": 0,
+      "minorDeduction": 0,
+      "caps": [],
+      "missingStages": [
+        "incumbent"
+      ],
+      "stagesComplete": false
+    },
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "116bc4cbedebf22757c6ef7284af530a90ade847",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json records merge_blocked=true, merge_ready=false, approved_by=null, approvals=[], G-1 FAIL (bot-00 edited skills/** owned by bot-06-qua",
+        "body": ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json records merge_blocked=true, merge_ready=false, approved_by=null, approvals=[], G-1 FAIL (bot-00 edited skills/** owned by bot-06-quality-security, check_ownership exit 1) and G-2 FAIL; merging head 116bc4cbedebf22757c6ef7284af530a90ade847 would bypass the ownership and independent-approval gates the receipt itself says are uncured.",
+        "disposition": {
+          "status": "open",
+          "round": 4
+        },
+        "roundRaised": 4,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "116bc4cbedebf22757c6ef7284af530a90ade847",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "Receipt files_changed/unverified claim 13 files total and G-3 PASS over 11 files, but the diff contains 14 files: .muse-review-artifacts/shadow-3.json is omitted from files_changed, so the receipt is ",
+        "body": "Receipt files_changed/unverified claim 13 files total and G-3 PASS over 11 files, but the diff contains 14 files: .muse-review-artifacts/shadow-3.json is omitted from files_changed, so the receipt is incomplete/false for this head and G-3 does not cover that artifact.",
+        "disposition": {
+          "status": "open",
+          "round": 4
+        },
+        "roundRaised": 4,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-3",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 230,
+        "headSha": "116bc4cbedebf22757c6ef7284af530a90ade847",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": ".muse-review-artifacts/shadow-1.json is added as the empty e69de29 blob, which is invalid JSON for a .json artifact; shadow-2.json (internal headSha a6f221bffdcad1a061a5b6e13142c33630bd39e0) and shado",
+        "body": ".muse-review-artifacts/shadow-1.json is added as the empty e69de29 blob, which is invalid JSON for a .json artifact; shadow-2.json (internal headSha a6f221bffdcad1a061a5b6e13142c33630bd39e0) and shadow-3.json (internal headSha 16af5024d174cc92b6c1b73f3231d1cf1929dadd) are stale verdicts for superseded heads, not reviewed head 116bc4cbedebf22757c6ef7284af530a90ade847.",
+        "disposition": {
+          "status": "open",
+          "round": 4
+        },
+        "roundRaised": 4,
+        "rubricVersion": "v2"
+      }
+    ],
+    "stageRuns": [
+      {
+        "stage": "kb-context",
+        "status": "ran",
+        "detail": "8 parts across 11 files"
+      },
+      {
+        "stage": "ember",
+        "status": "ran",
+        "detail": "score 2 confidence 0.88"
+      },
+      {
+        "stage": "claude",
+        "status": "failed",
+        "detail": "claude review failed (exit 127): env: ‘claude’: No such file or directory"
+      },
+      {
+        "stage": "security",
+        "status": "ran",
+        "detail": "0 trio findings"
+      },
+      {
+        "stage": "sca",
+        "status": "ran",
+        "detail": "no dependency manifest or lockfile changes"
+      },
+      {
+        "stage": "opengrep",
+        "status": "ran",
+        "detail": "0 finding(s) from 0 match(es) on added lines (11 file(s) scanned, engine cache)"
+      },
+      {
+        "stage": "ai-security",
+        "status": "ran",
+        "detail": "0 AI finding(s) after ceiling enforcement via muse-ember muse-ember-1.1"
+      },
+      {
+        "stage": "adversary",
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/programming-desk/programming-desk (cwd default)\nmuse: warning: rules file at /home/runner/work/programming-desk/programming-desk/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project)"
+      }
+    ],
+    "panelComplete": false,
+    "gateEligible": false,
+    "enforcement": {
+      "stages": [
+        {
+          "stage": "sca",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "opengrep",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "aiSecurity",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "trex",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        },
+        {
+          "stage": "panel",
+          "mode": "advisory",
+          "reasons": [
+            {
+              "code": "certificate-missing",
+              "detail": "no calibration certificate supplied"
+            },
+            {
+              "code": "ledger-missing",
+              "detail": "no calibration ledger supplied"
+            },
+            {
+              "code": "pilot-missing",
+              "detail": "no pilot evidence supplied"
+            }
+          ]
+        }
+      ]
+    },
+    "synthesisAt": 1798193788910,
+    "signature": "ccaad6a3f7420dc466686d6b903c160885e2dad6c0f3b5df4fb73cd3a8369db0"
+  },
+  "panelScore": {
+    "score": 2,
+    "rubricVersion": "v2",
+    "openBlockers": 0,
+    "openMajors": 3,
+    "openMinors": 0,
+    "openNits": 0,
+    "minorDeduction": 0,
+    "caps": [],
+    "missingStages": [
+      "incumbent"
+    ],
+    "stagesComplete": false
+  },
+  "incumbentScore": {
+    "score": 2,
+    "rubricVersion": "v2",
+    "openBlockers": 1,
+    "openMajors": 2,
+    "openMinors": 1,
+    "openNits": 0,
+    "minorDeduction": 0.5,
+    "caps": [
+      "1 open blocker(s): capped at 2/5"
+    ],
+    "missingStages": [],
+    "stagesComplete": true
+  },
+  "incumbentStageRuns": [
+    {
+      "stage": "incumbent",
+      "status": "ran"
+    },
+    {
+      "stage": "sca",
+      "status": "ran",
+      "detail": "no dependency manifest or lockfile changes"
+    },
+    {
+      "stage": "opengrep",
+      "status": "ran",
+      "detail": "0 finding(s) from 0 match(es) on added lines (13 file(s) scanned, engine cache)"
+    },
+    {
+      "stage": "ai-security",
+      "status": "ran",
+      "detail": "1 AI finding(s) after ceiling enforcement via muse-ember muse-ember-1.1"
+    }
+  ],
+  "diff": {
+    "agreed": [],
+    "panelOnly": [
+      "|correctness|.muse-review-artifacts/shadow-1.json is added as the empty e69de29 blob, which is invalid JSON for a .json artifact; sha",
+      "|correctness|.receipts/bot-00-programming-lead/desk-substrate-memory-skills.json records merge_blocked=true, merge_ready=false, appro",
+      "|correctness|Receipt files_changed/unverified claim 13 files total and G-3 PASS over 11 files, but the diff contains 14 files: .muse-"
+    ],
+    "incumbentOnly": [
+      ".muse-review-artifacts/shadow-1.json|correctness|.muse-review-artifacts/shadow-1.json is added as the empty blob e69de29: an empty, invalid-JSON .json artifact that any ",
+      ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json|correctness|Receipt files_changed lists 13 files (and its G-3 pass covered only 11 files listed at run time), but the diff vs main c",
+      ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json|correctness|Receipt records merge_ready=false, merge_blocked=true, approved_by=null, approvals=[] with G-1 FAIL (skills/** owned by ",
+      ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json|security|G-3 completeness/secret-scan bypass via post-run file additions: the receipt's recorded run_all evidence claims 'PASS G-"
+    ]
+  },
+  "perLens": [
+    {
+      "lens": "kb-context",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "ember",
+      "raised": 3,
+      "matched": 0,
+      "precision": 0,
+      "recall": 0
+    },
+    {
+      "lens": "claude",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "security",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    },
+    {
+      "lens": "adversary",
+      "raised": 0,
+      "matched": 0,
+      "precision": 1,
+      "recall": 0
+    }
+  ],
+  "spend": {
+    "runId": "ci-swcstudiospace/programming-desk-230-116bc4cbedeb",
+    "phase": "panel-shadow",
+    "estimatedTokens": 96500
+  }
+}

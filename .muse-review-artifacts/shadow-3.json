@@ -1,1 +1,6 @@
-{}
+{
+  "status": "stale-placeholder",
+  "verdict": null,
+  "do_not_rely": true,
+  "note": "Empty placeholder carried in PR 230 diff for head 5aa420666199749e2247f960ae3d02415857a05a. No verdict. Delete before any cured merge."
+}

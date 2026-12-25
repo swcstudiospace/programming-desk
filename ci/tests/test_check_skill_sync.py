@@ -56,5 +56,39 @@ def test_tools_matches_word_boundaries_only():
     assert module.tools("`desk_brief` §1 desk_brief.") == {"desk_brief"}
 
 
+def test_sections_counts_numbered_headings_only():
+    module = _load()
+    text = "## §1 Brief\nprose mentions §2 and §9\n### §2 Recall\ntree ──▶ §3\n"
+    # §3/§9 appear only in prose/tree, so they are not sections (F-66).
+    assert module.sections(text) == {"1", "2"}
+
+
+def test_sections_detects_removed_heading_despite_prose_mention():
+    module = _load()
+    before = "### §1 Brief\n### §2 Recall\nlater prose cites §2\n"
+    after = "### §1 Brief\nlater prose cites §2\n"
+    assert module.sections(before) != module.sections(after)
+    assert module.sections(after) == {"1"}
+
+
+def test_substrate_pair_checks_tools():
+    module = _load()
+    substrate = [p for p in module.PAIRS if "desk-substrate" in p[0]]
+    assert substrate and all(check_tools for _, _, check_tools in substrate)
+
+
 if __name__ == "__main__":
-    sys.exit(0)
+    # Running this file directly must run the tests, not report a vacuous
+    # success (F-69): invoke every test_* function and fail on any error.
+    _names = sorted(n for n in globals() if n.startswith("test_"))
+    _failed = 0
+    for _name in _names:
+        try:
+            globals()[_name]()
+        except Exception as exc:  # noqa: BLE001 - report and exit nonzero
+            _failed += 1
+            print(f"FAIL {_name}: {exc!r}")
+        else:
+            print(f"ok {_name}")
+    print(f"{len(_names) - _failed}/{len(_names)} tests passed")
+    sys.exit(1 if _failed or not _names else 0)

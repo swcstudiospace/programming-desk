@@ -31,7 +31,7 @@ When `pending` is false and `pending_pr` is set, the path is already on `default
 
 Exception: the `desk-substrate` index entry is a pending draft (`ref: bot-00-programming-lead/desk-substrate-memory-skills`, `pending: true`, `pending_pr` PR 230) because its path exists only on that branch, not yet on `default_branch`. Its receipt nevertheless records G-1 FAIL (`skills/**` is owned by `bot-06-quality-security`, not the `bot-00` branch author) and G-2 FAIL (`approved_by` missing): **merge-blocked, not merge-ready. Do not merge this head or re-save it as a standing or approved skill** until `bot-06-quality-security` owns/approves the `skills/**` change and `approved_by` is recorded; Lead re-saves from `default_branch` only after that cured merge, with `pending_pr` cleared and `pending` set false.
 
-Paired copies (`skills/desk-shared-memory` ↔ `grokbot/skills/desk-shared-memory`, `skills/desk-substrate` ↔ `grokbot/skills/desk-substrate`) are audience-adapted, not byte-identical. `python3 grokbot/skills/check_skill_sync.py` fails if their numbered sections (or, for `desk-shared-memory`, their `desk_*` tool names) drift apart; run it in any PR that edits either copy.
+Paired copies (`skills/desk-shared-memory` ↔ `grokbot/skills/desk-shared-memory`, `skills/desk-substrate` ↔ `grokbot/skills/desk-substrate`) are audience-adapted, not byte-identical. `python3 grokbot/skills/check_skill_sync.py` fails if their numbered sections or their `desk_*` tool names drift apart; run it in any PR that edits either copy.
 
 ## Skills
 
@@ -60,5 +60,5 @@ Paired copies (`skills/desk-shared-memory` ↔ `grokbot/skills/desk-shared-memor
 - `index.json` — the list.
 - `desk-shared-memory/SKILL.md` — the canonical memory skill. It names only the eight core gateway tools. Digest-only substrate behaviour is not asserted (upstream returned 404 and its files were not opened).
 - `desk-substrate/SKILL.md` — gateway-only substrate guidance; index entry is `ref: bot-00-programming-lead/desk-substrate-memory-skills`, `pending: true`, `pending_pr` PR 230 (path not yet on `main`), still merge-blocked until G-1/G-2 are cured (see Exception above). No digest-only substrate behaviour is asserted.
-- `check_skill_sync.py` — fails if the paired `skills/` and `grokbot/skills/` copies of `desk-shared-memory`/`desk-substrate` drift in numbered sections (or `desk_*` tools for `desk-shared-memory`).
+- `check_skill_sync.py` — fails if the paired `skills/` and `grokbot/skills/` copies of `desk-shared-memory`/`desk-substrate` drift in numbered sections or `desk_*` tools.
 - `desk-run/SKILL.md` — the canonical `/desk-run` skill.

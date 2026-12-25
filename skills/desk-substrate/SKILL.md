@@ -18,7 +18,7 @@ inside its TTL, or on a skill-lifecycle command. The desk reaches the substrate 
 Sync: `grokbot/skills/desk-substrate/SKILL.md` is the Grok Bot copy of this skill. Edit both
 copies in the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
-drift apart.
+or `desk_*` tool names drift apart.
 
 ```
 Need substrate behavior?

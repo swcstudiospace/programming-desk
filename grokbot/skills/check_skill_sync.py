@@ -2,8 +2,10 @@
 """Fail if paired skills/ and grokbot/skills/ copies drift in section or tool coverage.
 
 The pairs are audience-adapted, not byte-identical: this checks that both copies
-carry the same numbered sections and, for desk-shared-memory, the same desk_*
-tool names. Tool comparison is restricted to the eight core gateway tool names
+carry the same numbered sections and the same desk_* tool names. Numbered
+sections are collected from headings only (`### §N ...` lines), never from
+prose or decision-tree mentions of `§N`, so removing a heading cannot be
+masked by a remaining mention (F-66). Tool comparison is restricted to the eight core gateway tool names
 in contracts/tool-rosters/_core.yaml, matched on word boundaries, so module or
 path tokens such as ``desk_gateway`` are never mistaken for tool names (F-61).
 Run: python3 grokbot/skills/check_skill_sync.py
@@ -15,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS = [
     ("skills/desk-shared-memory/SKILL.md", "grokbot/skills/desk-shared-memory/SKILL.md", True),
-    ("skills/desk-substrate/SKILL.md", "grokbot/skills/desk-substrate/SKILL.md", False),
+    ("skills/desk-substrate/SKILL.md", "grokbot/skills/desk-substrate/SKILL.md", True),
 ]
 
 # The eight core tools named in contracts/tool-rosters/_core.yaml. Only these
@@ -35,7 +37,10 @@ _TOOL_RE = re.compile(r"\b(" + "|".join(CORE_TOOLS) + r")\b")
 
 
 def sections(text):
-    return set(re.findall(r"§(\d+)", text))
+    # Numbered headings only (e.g. "## §1 ..." / "### §2 ..."). §N tokens in
+    # prose, tables, or decision trees are cross-references, not sections,
+    # and must not keep this check passing after a heading is removed.
+    return set(re.findall(r"^#{1,6}\s+§(\d+)\b", text, flags=re.MULTILINE))
 
 
 def tools(text):
@@ -55,7 +60,7 @@ def main():
             failed = True
     if failed:
         return 1
-    print("ok: paired skill copies carry the same sections (and desk_* tools for desk-shared-memory)")
+    print("ok: paired skill copies carry the same numbered sections and desk_* tools")
     return 0
 
 

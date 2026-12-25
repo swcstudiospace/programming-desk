@@ -132,7 +132,8 @@ What `40890e4` added, and what `desk_brief` does with it:
 - No substrate brief profile, recall snapshot, inventory, single-flight, stale-while-revalidate,
   or oversized-brief behaviour is asserted (`40890e4` digest only; files not opened, upstream
   404). The desk schema has no `profile`: do not call a desk brief compact or full, and a
-  suddenly short brief is unverified, not "nothing is stored". Gateway recall still runs
+  suddenly short brief is unverified — record it in `unverified` and do not infer what
+  is or is not stored from its length. Gateway recall still runs
   inside `core.brief`: an empty `substrate.brief` with a populated `recall` is a recall, and
   an empty `recall` with no `reason` is unknown, not "no memories".
 
@@ -207,7 +208,7 @@ surface. One 403 is a misconfiguration; the response is `skills/desk-bootstrap` 
 | Secret in an argument | Redacted args hash, token exposed in transit | Never supply a secret; the gateway holds them |
 | Extra argument | Validation error | Schemas are `additionalProperties: false` |
 | `profile` or `if_none_match` sent to `desk_brief` | Validation error | Not desk arguments. §7 |
-| Short brief read as "nothing known" | The gateway returns the brief string with no profile label | Record it in `unverified`. Do not pass `profile` |
+| Short brief read as "nothing known" | Brief length/profile behaviour unverified from sources in this PR | Record it in `unverified`. Do not pass `profile`; do not call a brief compact/full or a smaller memory |
 | `skills_approve` or the `skills` CLI from a seat | Unknown tool; no subcommand is asserted | Stop. §7 |
 
 ---

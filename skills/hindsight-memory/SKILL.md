@@ -36,7 +36,7 @@ About to act on something recalled?
 └─▶ Recall is a hint about where to look. Re-run the command or open the file before claiming it. §4
 
 About to read or write `omp-sessions`?
-├─ Write, migrate, or drill ──▶ No. Read-only, and not a desk tool argument. §6
+├─ Write, migrate, or drill ──▶ No. Unverified bank, and not a desk tool argument. §6
 └─ A desk recall missed it ──▶ That miss is not "omp never did this". §6
 ```
 
@@ -135,7 +135,7 @@ redacted retain leaves a hole where the fact was and an event showing a seat sen
 it, schedule it or wait for it. If a brief surfaces a fact you now know to be stale, retain the
 correction with the new receipt; reflect resolves contradictions towards the newest evidence.
 
-### §6 `omp-sessions` is read-only
+### §6 `omp-sessions` (unverified; no desk bank argument)
 
 `omp-sessions` contents are unverified: the history digest of agent-substrate main `feb597f`
 (commits since 8 Oct 2026) does not name this bank, so there is no substrate path to cite, and

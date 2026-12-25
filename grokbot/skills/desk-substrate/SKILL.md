@@ -15,7 +15,7 @@ substrate address.
 Sync: `skills/desk-substrate/SKILL.md` is the desk copy of this skill. Edit both copies in
 the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
-drift apart.
+or `desk_*` tool names drift apart.
 
 `swcstudiospace/agent-substrate` was not readable (GitHub 404) and its files were not opened.
 Behaviour from the `feb597f` history digest (`40890e4`, `a735372`, `1e5e719`, `6e0dfd4`,
@@ -43,9 +43,9 @@ against opened source in a PR that includes it. `desk_brief` has no `profile` or
 `if_none_match` argument, and a `cached: true` result is not HTTP 304. Do not call the
 result compact or full.
 
-## §2 Recall
+## §2 Recall and retain
 
-`desk_memory_recall` has no bank argument (`core.py`). `omp-sessions` contents, count, shape,
+`desk_memory_recall` has no bank argument (`core.py`); `desk_memory_retain` likewise takes no bank argument. `omp-sessions` contents, count, shape,
 and tagging are unverified and are not asserted here. Do not retain into `omp-sessions`.
 
 ## §3 Skill lifecycle

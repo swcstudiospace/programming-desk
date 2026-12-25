@@ -138,7 +138,7 @@
       "ref": "bot-00-programming-lead/desk-substrate-memory-skills",
       "default_branch": "main",
       "pending": true,
-      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/230",
+      "pending_pr": 230,
       "owner_seat": "bot-00-programming-lead",
       "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Pending open draft only: not on main yet and not a standing or approved skill. Receipt records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge this head or re-save as standing until bot-06-quality-security ownership/approval and approved_by are recorded. After a cured merge, clear pending_pr, set pending false, and Lead re-saves from main."
     },
@@ -149,7 +149,7 @@
       "ref": "main",
       "default_branch": "main",
       "pending": false,
-      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/224",
+      "pending_pr": 224,
       "owner_seat": "bot-00-programming-lead",
       "purpose": "One /desk-run or /ultrathink command: native planning, gateway memory, pstack beside GSD commands, then a keyless cloud draft PR and the review-only Greptile gate."
     }

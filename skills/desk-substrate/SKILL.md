@@ -15,6 +15,9 @@ inside its TTL, or on a skill-lifecycle command. The desk reaches the substrate 
 `skills_list`, `skills_approve`) are not desk tools: calling them is an unknown tool
 (`skills/desk-gateway` §1).
 
+Sync: `grokbot/skills/desk-substrate/SKILL.md` is the Grok Bot copy of this skill. Edit both
+copies in the same PR so substantive rules do not diverge.
+
 ```
 Need substrate behavior?
 │

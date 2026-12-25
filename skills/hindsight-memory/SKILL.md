@@ -12,9 +12,10 @@ gates: [G-2, G-3]
 The desk's memory plane is Hindsight, reached only through the gateway: `desk_brief` at turn
 start, `desk_memory_recall` when you need a fact, `desk_memory_retain` when you have one worth
 keeping. Writable banks: `pd-<seat>` is yours; `pd-desk` is shared, written by LEAD and
-QUALITY, read by all; `pd-lead-reports` is LEAD's. `omp-sessions` contents are unverified (not named in the substrate
-digest; no count, per-session shape, or tagging is asserted). The gateway picks the banks
-from the seat token, so `desk_memory_recall` does not take a bank name and does not search
+QUALITY, read by all; `pd-lead-reports` is LEAD's. `omp-sessions` contents are unverified
+(not named in the substrate digest; no count, per-session shape, or tagging is asserted).
+The gateway picks the banks from the seat token, so `desk_memory_recall` does not take a
+bank name and does not search
 `omp-sessions`. A weekly `reflect` prunes the writable banks into mental models without your
 involvement.
 

@@ -2,5 +2,5 @@
   "status": "stale-superseded-verdict-removed",
   "verdict": null,
   "do_not_rely": true,
-  "note": "The round-7 panel verdict formerly in this file (internal headSha ea82691d8136d296b6dd3660df4f8f4efba377ce, score 1, open majors) is superseded and stale against current head 8f5c930508aa9569eafaeed11d4524cf1c6fb233 and is removed by this tombstone. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-7.json) before any cured merge."
+  "note": "The round-7 panel verdict formerly in this file (internal headSha ea82691d8136d296b6dd3660df4f8f4efba377ce, score 1, open majors) is superseded and stale against current head da053469476cb48358b92dc499e1e6e14e86be29 and is removed by this tombstone. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-7.json) before any cured merge."
 }

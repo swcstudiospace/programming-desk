@@ -13,7 +13,7 @@ Canonical sources for the skills Lead saves into Grok Bot. Owner: LEAD
 | `ref` | Git ref where `path` was verified to exist. |
 | `default_branch` | The repository's default branch. After a pending row merges, this is the ref Lead re-saves from. |
 | `pending` | True while `path` is not on `default_branch`. `ref` is then the open draft branch. |
-| `pending_pr` | The open draft pull request, when one exists. Omit the key when there is no open draft. |
+| `pending_pr` | The open draft pull request number (integer, e.g. `224`), when one exists. Omit the key when there is no open draft. |
 | `owner_seat` | The desk seat that re-saves the skill: `bot-00-programming-lead`. `claude-ultrathink` and `agent-swarm` have no `ownership.yaml`, so this is the desk seat, not a path owner in those repositories. |
 | `purpose` | One line, taken from the skill. |
 

@@ -16,6 +16,9 @@ The names below are the eight tools in `contracts/tool-rosters/_core.yaml`. A to
 the seat's `tools/list` does not exist. Do not call the substrate names the gateway uses
 internally (`memory_search`, `memory_write`, `docs_search`, `skills_list`, `skills_approve`).
 
+Sync: `grokbot/skills/desk-shared-memory/SKILL.md` is the Grok Bot copy of this skill. Edit
+both copies in the same PR so substantive rules do not diverge.
+
 ```
 Need desk context?
 │

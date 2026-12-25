@@ -12,6 +12,9 @@ Grok Bot reaches the substrate only through the seat gateway
 `memory_write`, `skills_list`, or `skills_approve`. Do not open Hindsight, RAGFlow, or a
 substrate address.
 
+Sync: `skills/desk-substrate/SKILL.md` is the desk copy of this skill. Edit both copies in
+the same PR so substantive rules do not diverge.
+
 `swcstudiospace/agent-substrate` was not readable (GitHub 404) and its files were not opened.
 Behaviour from the `feb597f` history digest (`40890e4`, `a735372`, `1e5e719`, `6e0dfd4`,
 `feb597f`: single-flight, shadow SWR/profile, recall snapshot, `SUBSTRATE_SKILLS_GOVERNANCE`,

@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   check-target:
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     outputs:
       configured: ${{ steps.check.outputs.configured }}
     steps:
@@ -38,7 +38,7 @@ jobs:
   dast:
     needs: check-target
     if: needs.check-target.outputs.configured == 'true'
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -88,6 +88,6 @@ jobs:
   skipped:
     needs: check-target
     if: needs.check-target.outputs.configured != 'true'
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
     steps:
       - run: echo "STAGING_URL not configured — nightly DAST skipped for this run."

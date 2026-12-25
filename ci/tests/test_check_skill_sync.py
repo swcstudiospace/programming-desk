@@ -141,6 +141,21 @@ def test_body_sections_detects_rule_drift_in_one_copy():
     )
 
 
+def test_body_sections_detects_divergence_after_unnumbered_subheading():
+    # F-132: an unnumbered heading inside a numbered section (before the
+    # next numbered heading) must not hide divergent text/tools after it;
+    # only a trailing unnumbered section after the last §N is excluded.
+    module = _load()
+    before = "## §1 Brief\nBody.\n## §2 Recall\nCall desk_memory_recall.\n"
+    after = before.replace(
+        "Body.\n", "Body.\n\n## Appendix\nDivergent: call desk_memory_retain.\n"
+    )
+    assert module.body_sections(before) != module.body_sections(after)
+    assert "desk_memory_retain" in module.tools(after)
+    trailing = before + "\n## Appendix\nDesk-only tail.\n"
+    assert module.body_sections(before) == module.body_sections(trailing)
+
+
 def test_body_sections_ignores_heading_level():
     # F-125: ### §N in one copy vs ## §N in the other must normalise alike
     # (live desk-substrate pair), while a retitled heading still differs.

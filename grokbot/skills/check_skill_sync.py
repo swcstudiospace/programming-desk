@@ -13,9 +13,11 @@ in contracts/tool-rosters/_core.yaml, matched on word boundaries, so module or
 path tokens such as ``desk_gateway`` are never mistaken for tool names (F-61).
 Per-section body text under each numbered heading is also compared
 (normalised for whitespace and the `grokbot/skills/` path prefix, and cut at
-the next unnumbered heading), so a rule, cache, bank, or retain sentence that
-changes in one copy's section body fails even when its heading and tool
-names are unchanged (F-84). Frontmatter, introductions, and sync notes are
+an unnumbered heading only after the last numbered section, so a desk-only
+trailing section is not compared), so a rule, cache, bank, or retain sentence
+that changes in one copy's section body — including after an unnumbered
+sub-heading inside a numbered section — fails even when its heading and tool
+names are unchanged (F-84/F-132). Frontmatter, introductions, and sync notes are
 audience framing and are not compared: tool names are collected only from
 numbered-section bodies (see tools()), so a tool named solely in
 frontmatter, an introduction, or a sync note does not count (F-110).
@@ -81,8 +83,10 @@ def tools(text):
 
 def body_sections(text):
     # Map each §N to its normalised body (heading line plus text up to the
-    # next numbered heading or the first following unnumbered heading, so a
-    # desk-only section after the last numbered section is not compared).
+    # next numbered heading). Only the chunk after the last numbered heading
+    # is cut at its first unnumbered heading, so a desk-only trailing section
+    # is not compared; an unnumbered sub-heading inside any earlier section
+    # must not hide divergent text after it (F-132).
     # Whitespace is collapsed, the audience path prefix is normalised, and
     # the heading level (leading hashes) is stripped, so `### §1 ...` in one
     # copy vs `## §1 ...` in the other does not fail while a retitled heading
@@ -94,9 +98,10 @@ def body_sections(text):
     for i, match in enumerate(matches):
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         chunk = text[match.start() : end]
-        cut = _UNNUMBERED_HEADING_RE.search(chunk, pos=chunk.find("\n"))
-        if cut:
-            chunk = chunk[: cut.start()]
+        if i + 1 == len(matches):
+            cut = _UNNUMBERED_HEADING_RE.search(chunk, pos=chunk.find("\n"))
+            if cut:
+                chunk = chunk[: cut.start()]
         chunk = "\n".join(
             line for line in chunk.splitlines() if line.strip() != "---"
         )

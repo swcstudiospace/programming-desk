@@ -225,4 +225,4 @@ surface. One 403 is a misconfiguration; the response is `skills/desk-bootstrap` 
 | Roster changes go through contract review | G-4 | Every seat is a consumer of `contracts/tool-rosters/**` |
 | Roster count 10–15 (≤ 20 with a pack); g5/g6 tools carry their fields | G-7 | The same band doctor checks at runtime |
 | `not_configured` and fail-open reads land in `unverified` | G-2, PD-1, PD-6 | A result you did not get is not a result you can claim |
-| Desk brief arguments stay the roster schema | G-4 | Substrate `memory_brief` gained optional fields. The desk tool did not, so a seat must not send them |
+| Desk brief arguments stay the roster schema | G-4 | Only roster arguments (`graph_id`, `task_id`, `refresh`) are desk arguments (`additionalProperties: false`). Any substrate brief field/profile not in the roster is not asserted here (§7: `40890e4` digest-only, files not opened, upstream 404), so a seat must not send unlisted arguments |

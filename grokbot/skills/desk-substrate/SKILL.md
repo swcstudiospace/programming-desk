@@ -45,8 +45,12 @@ result compact or full.
 
 ## §2 Recall and retain
 
-`desk_memory_recall` has no bank argument (`core.py`); `desk_memory_retain` likewise takes no bank argument. `omp-sessions` contents, count, shape,
-and tagging are unverified and are not asserted here. Do not retain into `omp-sessions`.
+`desk_memory_recall` has no bank argument in its roster schema
+(`contracts/tool-rosters/_core.yaml`); `desk_memory_retain` likewise takes no bank
+argument there. Which banks gateway recall searches is **not asserted** here: gateway
+source (`core.py`) is not in this diff and was not inspected for this PR. `omp-sessions`
+contents, count, shape, and tagging are unverified and are not asserted here. Do not
+retain into `omp-sessions`.
 
 ## §3 Skill lifecycle
 

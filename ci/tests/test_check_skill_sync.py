@@ -71,6 +71,23 @@ def test_sections_detects_removed_heading_despite_prose_mention():
     assert module.sections(after) == {"1"}
 
 
+def test_live_copy_heading_removal_is_detected_despite_prose_mention():
+    # F-74: against the live paired copies, removing a heading line from one
+    # copy must be detected even though its §N still appears in that copy's
+    # decision tree/prose. Operates on the live files, not synthetic text.
+    module = _load()
+    desk_text = (REPO_ROOT / "skills/desk-substrate/SKILL.md").read_text(encoding="utf-8")
+    grok_text = (REPO_ROOT / "grokbot/skills/desk-substrate/SKILL.md").read_text(encoding="utf-8")
+    assert module.headings(desk_text) == module.headings(grok_text)
+    assert "§2" in grok_text  # tree/prose mention that must not mask removal
+    mutated = "\n".join(
+        line for line in grok_text.splitlines() if not line.startswith("## §2 ")
+    )
+    assert "§2" in mutated  # mention remains after heading removal
+    assert module.headings(mutated) != module.headings(desk_text)
+    assert module.sections(mutated) != module.sections(desk_text)
+
+
 def test_substrate_pair_checks_tools():
     module = _load()
     substrate = [p for p in module.PAIRS if "desk-substrate" in p[0]]

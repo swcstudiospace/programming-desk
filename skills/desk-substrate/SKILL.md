@@ -57,7 +57,9 @@ read as an empty recall, and do not treat a `cached: true` result as HTTP 304.
 
 ### §2 Recall and retain
 
-`desk_memory_recall` has no bank argument; the gateway chooses the banks from the seat token.
+`desk_memory_recall` has no bank argument in its roster schema
+(`contracts/tool-rosters/_core.yaml`). Which banks gateway recall searches is **not
+asserted** here: gateway source is not in this diff and was not inspected for this PR.
 `desk_memory_retain` still requires `receipt_path` or `source` (`skills/hindsight-memory`).
 `omp-sessions` contents, count, shape, and tagging are unverified and are not asserted here.
 

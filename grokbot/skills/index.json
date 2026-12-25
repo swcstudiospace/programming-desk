@@ -132,17 +132,6 @@
       "purpose": "Calls the seat gateway for brief, recall, retain, docs, events, ownership, receipts and doctor. Memory is reached only through that gateway."
     },
     {
-      "name": "desk-substrate",
-      "repo": "swcstudiospace/programming-desk",
-      "path": "grokbot/skills/desk-substrate/SKILL.md",
-      "ref": "bot-00-programming-lead/desk-substrate-memory-skills",
-      "default_branch": "main",
-      "pending": true,
-      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/230",
-      "owner_seat": "bot-00-programming-lead",
-      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Pending draft: path exists on ref (PR 230 branch), not yet on default_branch; Lead re-saves from main only after that PR merges, pending_pr is cleared, and pending is set false. Receipt still records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge this head or re-save as standing until bot-06-quality-security ownership/approval and approved_by are recorded."
-    },
-    {
       "name": "desk-run",
       "repo": "swcstudiospace/programming-desk",
       "path": "grokbot/skills/desk-run/SKILL.md",

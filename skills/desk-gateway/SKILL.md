@@ -154,9 +154,10 @@ subcommand, run a restore/reclaim/canary, migrate, drill, or run that CLI from a
 `omp-sessions` is not named anywhere in that digest, and this seat did not re-count or read it:
 its contents, document count, per-session shape, and any repo/date tagging are **unverified**
 and are not asserted here.
-`memory_recall` in `core.py` searches `ctx.seat.memory_own` and, when `include_shared` is
-true, `ctx.seat.memory_shared`. It has no bank argument, so it does not search
-`omp-sessions`. A miss there is not "no such session". Do not retain into that bank.
+Which banks gateway recall searches, and whether it searches `omp-sessions`, is **not
+asserted** here: gateway source (`core.py`) is not in this diff and was not inspected for
+this PR, so do not rely on any such claim until verified against opened source in a PR
+that includes it. A miss is not "no such session". Do not retain into that bank.
 
 ---
 

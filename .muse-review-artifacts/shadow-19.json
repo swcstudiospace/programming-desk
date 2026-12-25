@@ -1,0 +1,6 @@
+{
+  "status": "stale-superseded-verdict-removed",
+  "verdict": null,
+  "do_not_rely": true,
+  "note": "Stale tombstone carried in PR 230 diff, against reviewed head b37f86788cd8a08f50381f7f3f20e621795a09ab. The full round-19 panel verdict formerly in this file (score, findings, signature and briefHash) is removed by this tombstone so no verdict, score or signature is committed to the repository. Review output is transient and must not be committed. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-1.json .muse-review-artifacts/shadow-2.json .muse-review-artifacts/shadow-3.json .muse-review-artifacts/shadow-4.json .muse-review-artifacts/shadow-5.json .muse-review-artifacts/shadow-6.json .muse-review-artifacts/shadow-7.json .muse-review-artifacts/shadow-8.json .muse-review-artifacts/shadow-9.json .muse-review-artifacts/shadow-10.json .muse-review-artifacts/shadow-11.json .muse-review-artifacts/shadow-12.json .muse-review-artifacts/shadow-13.json .muse-review-artifacts/shadow-14.json .muse-review-artifacts/shadow-15.json .muse-review-artifacts/shadow-16.json .muse-review-artifacts/shadow-17.json .muse-review-artifacts/shadow-18.json .muse-review-artifacts/shadow-19.json) before any cured merge."
+}

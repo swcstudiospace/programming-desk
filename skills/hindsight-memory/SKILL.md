@@ -111,28 +111,17 @@ Recall and the brief fail open (`skills/desk-gateway` §2): an empty brief with 
 
 `desk_brief` already recalls while it builds the brief: `brief` in
 `services/desk-gateway/src/desk_gateway/tools/core.py` gathers the substrate brief and
-`memory_recall` together. Substrate `40890e4` (PR #64) adds a warm own-bank recall snapshot
-the brief reads from the cache only, off by default (stat:
-`packages/mcp-server/src/recall-snapshot.ts`; the file was not opened). No flag name is printed
-in the digest — do not invent or set one. An empty substrate string is not an empty gateway recall.
-Read both.
+`memory_recall` together. An empty substrate string is not an empty gateway recall. Read both.
+The desk tool does not accept `profile`; a short brief is unverified, not a smaller memory.
+`skills/desk-gateway` §7 has the cache split and the etag gap on the desk result. §3 below is
+still the retain contract; do not ask recall for expired rows — there is no desk argument
+for that.
 
-The same commit adds a compact, state-carrying brief profile for the Grok Bot, shadow by
-default (stat: `packages/mcp-server/src/brief-profile.ts`). No profile field name or values
-are printed in the digest. The
-desk tool does not accept `profile`. A short brief is unverified, not a smaller memory.
-`skills/desk-gateway` §7 has the cache split and the etag gap on the desk result.
-
-`a735372` (PR #61) puts expiry mode and graph generation into the brief and the memory-search
-cache keys (stat: `packages/mcp-server/src/memory-policy.ts`). The digest does not say the
-retain schema changed. §3 is still the contract. Do not ask recall for expired rows; there is
-no desk argument for that.
-
-`feb597f` (PR #67) keeps today's memory digests by default. Event hashes stay frozen. A
-hash-version flip still finds the other version's claim, derived key, and pending review
-(stat: `packages/mcp-server/src/memory-write.ts`). That does not change the desk retain call.
-Do not run the guarded migrate, the lifecycle sweep, or the `skills` CLI. The commit message
-does not list subcommands.
+No substrate recall-snapshot, brief-profile, expiry/cache-key, or `feb597f` hash/migrate
+behaviour is asserted here: those claims are digest-only (`40890e4`/`a735372`/`feb597f`,
+upstream 404, files not opened) with no verifiable source in this repo. Do not invent or set
+any substrate flag from them, and do not run a guarded migrate, lifecycle sweep, or `skills`
+CLI from a seat; no subcommand is asserted.
 
 ### §5 Redaction and the weekly reflect
 
@@ -162,15 +151,12 @@ What a seat does:
   (`skills/desk-gateway` §1).
 - A miss in `pd-<seat>` or `pd-desk` does not mean the session never happened. It means this
   tool did not search `omp-sessions`. Say that when the question is about an omp session.
-- `40890e4` adds a read-only Hindsight inventory (stat:
-  `packages/mcp-server/src/hindsight-inventory.ts`, file not opened) and an own-bank recall
-  snapshot that is off by default (stat: `packages/mcp-server/src/recall-snapshot.ts`). The
-  no flag names for either are printed in the digest — do not invent or set one. A
-  hit that later arrives inside a brief is still a hint. Open the repo and the date it names
-  before claiming it (§4).
-- Do not migrate, drill, or rewrite the bank. `feb597f` (PR #67) is the guarded migrate and
-  the drills (stat: `packages/mcp-server/src/index-store.ts`, `scripts/chaos-planes.ts`).
-  The message does not make that a desk tool.
+- No substrate inventory or recall-snapshot behaviour is asserted (digest-only `40890e4`;
+  upstream 404, files not opened) — do not invent or set a flag for either. A hit that later
+  arrives inside a brief is still a hint. Open the repo and the date it names before claiming
+  it (§4).
+- Do not migrate, drill, or rewrite the bank. No guarded-migrate/drill behaviour is asserted
+  from the `feb597f` digest, and none of it is a desk tool.
 
 ---
 

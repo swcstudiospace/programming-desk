@@ -47,7 +47,7 @@ came from the skill or from its application.
 | `desk-doctor` | all | `/desk doctor`: reading the integrity report, what repair does and does not do |
 | `desk-gateway` | all | Calling `desk_*` tools: rosters, fail-open/closed, g5/g6 fields, 20 s deadline, 403 |
 | `hindsight-memory` | all | Retain/recall discipline, banks, redaction, weekly reflect |
-| `desk-substrate` | all | Substrate brief, durability, and skill lifecycle as seen through the gateway. **Pending/not merge-ready:** on `bot-00-programming-lead/desk-substrate-memory-skills` (PR 230) its receipt records G-1 FAIL (`skills/**` owned by `bot-06-quality-security`) and G-2 FAIL (`approved_by` missing) — do not treat the branch copy as approved/standing until that is cured and it merges |
+| `desk-substrate` | all | Substrate brief, durability, and skill lifecycle as seen through the gateway (gateway-verifiable rules only; digest-only substrate behaviour not asserted). **Merge-blocked/not merge-ready:** its receipt records G-1 FAIL (`skills/**` owned by `bot-06-quality-security`) and G-2 FAIL (`approved_by` missing) — do not merge or treat it as approved/standing until that is cured; on a cured merge it lands on `main` |
 | `desk-shared-memory` | all | The eight core gateway tools, including brief cache and recall (`omp-sessions` contents unverified; not searched by `desk_memory_recall`) |
 | `ragflow-docs` | all | Docs search finds where; the file is the fact. Datasets and citing |
 | `tool-packs` | 2, 3, 4 | Loading and unloading app packs, the 20-tool ceiling, pack authoring |

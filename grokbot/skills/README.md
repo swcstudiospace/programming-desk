@@ -29,7 +29,7 @@ While `pending` is true, the file exists on `ref` and not on `default_branch`. R
 
 When `pending` is false and `pending_pr` is set, the path is already on `default_branch` and that open draft changes the file: re-save from `default_branch` for the standing copy, and from the draft branch only to try the unmerged text. This is the `index.json` note, restated so README and index cannot disagree.
 
-Exception: `desk-substrate` below is `pending: true` on `bot-00-programming-lead/desk-substrate-memory-skills` ([pull request 230](https://github.com/swcstudiospace/programming-desk/pull/230)), and its receipt records G-1 FAIL (`skills/**` is owned by `bot-06-quality-security`, not the `bot-00` branch author) and G-2 FAIL (`approved_by` missing): **not merge-ready. Do not re-save it from that ref as a standing or approved skill** until `bot-06-quality-security` owns/approves the `skills/**` change and `approved_by` is recorded.
+Exception: `desk-substrate` below is not canonical on `main` yet. Its index entry is `ref: main`, `pending: false` with no `pending_pr`, so it lands on `main` only if/when its change merges **after cure** — its receipt records G-1 FAIL (`skills/**` is owned by `bot-06-quality-security`, not the `bot-00` branch author) and G-2 FAIL (`approved_by` missing): **merge-blocked, not merge-ready. Do not merge it or re-save it as a standing or approved skill** until `bot-06-quality-security` owns/approves the `skills/**` change and `approved_by` is recorded.
 
 ## Skills
 
@@ -48,7 +48,7 @@ Exception: `desk-substrate` below is `pending: true` on `bot-00-programming-lead
 | `ultrathink-track` | `hosts/grok-bot/commands/ultrathink-track/SKILL.md` | `main` (`pending: false`) |
 | `swarm-cloud-dispatch` | `swcstudiospace/agent-swarm` `grokbot/skills/swarm-cloud-dispatch/SKILL.md` | `main` (`pending: false`; [pull request 12](https://github.com/swcstudiospace/agent-swarm/pull/12) merged) |
 | `desk-shared-memory` | `grokbot/skills/desk-shared-memory/SKILL.md` in this repository | `main` (`pending: false`; [pull request 70](https://github.com/swcstudiospace/programming-desk/pull/70) merged) |
-| `desk-substrate` | `grokbot/skills/desk-substrate/SKILL.md` in this repository | `bot-00-programming-lead/desk-substrate-memory-skills`, [pull request 230](https://github.com/swcstudiospace/programming-desk/pull/230) — `pending: true`, G-1/G-2 FAIL, **not merge-ready; do not re-save as standing** (see above) |
+| `desk-substrate` | `grokbot/skills/desk-substrate/SKILL.md` in this repository (canonical on `main` only after a cured merge) | `main` (`pending: false`, no `pending_pr` — lands on `main` at merge; [pull request 230](https://github.com/swcstudiospace/programming-desk/pull/230) is **merge-blocked**, G-1/G-2 FAIL; do not merge or re-save as standing until cured — see above) |
 | `desk-run` | `grokbot/skills/desk-run/SKILL.md` in this repository | `main` (`pending: false`; [pull request 70](https://github.com/swcstudiospace/programming-desk/pull/70) merged; `pending_pr` 224 is an open draft that changes the file — standing copy is `main`) |
 
 `desk-run` is the umbrella. It chains `ultrathink-protocol` then `ultrathink-plan`, `ultrathink-kickoff`, `ultrathink-sync` and `ultrathink-ship`, with `desk-shared-memory` context and `swarm-cloud-dispatch` dispatch, into one `/desk-run` (or `/ultrathink`) command; inside it, pstack skills run beside any `/gsd-*` command per the stage mapping in `grokbot/skills/desk-run/SKILL.md` §5 (discuss/plan/execute/review). Its canonical file is in this repository. The others stay in the repositories named above; this directory does not copy them. No removal of the `ultrathink-plan`/`-kickoff`/`-sync`/`-ship` entry points is intended.
@@ -56,6 +56,6 @@ Exception: `desk-substrate` below is `pending: true` on `bot-00-programming-lead
 ## What is checked in here
 
 - `index.json` — the list.
-- `desk-shared-memory/SKILL.md` — the canonical memory skill. It names only the eight core gateway tools, and records how `40890e4` and `feb597f` show up on those calls.
-- `desk-substrate/SKILL.md` — substrate brief, durability, and skill lifecycle, cited by commit SHA because the upstream tree was not readable.
+- `desk-shared-memory/SKILL.md` — the canonical memory skill. It names only the eight core gateway tools. Digest-only substrate behaviour is not asserted (upstream returned 404 and its files were not opened).
+- `desk-substrate/SKILL.md` — gateway-only substrate guidance; not canonical on `main` until a cured merge (see Exception above). No digest-only substrate behaviour is asserted.
 - `desk-run/SKILL.md` — the canonical `/desk-run` skill.

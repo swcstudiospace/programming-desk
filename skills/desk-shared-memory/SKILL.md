@@ -55,22 +55,13 @@ substrate brief and a recall, so an empty substrate string is not an empty recal
 `error` inside the result is still a failed lookup. An empty recall with no `reason` is unknown,
 not "nothing is stored".
 
-`40890e4` (PR #64) is the substrate side (digest only; file not opened). Identical concurrent
-misses share one load (`packages/mcp-server/src/cache.ts`). Stale-while-revalidate for the
-brief is shadow by default; no flag name is printed in the digest — do not invent or set one.
-A compact profile for the Grok Bot is also shadow by default
-(`packages/mcp-server/src/brief-profile.ts`); no profile field name or values are printed in
-the digest. An own-bank recall snapshot is off by default
-(`packages/mcp-server/src/recall-snapshot.ts`); no flag name is printed. A read-only Hindsight
-inventory is in the same commit (`packages/mcp-server/src/hindsight-inventory.ts`); no flag
-name is printed. Do not describe the desk brief as
-compact, full, or HTTP 304. `Substrate.brief`
+No substrate single-flight, stale-while-revalidate, brief-profile, recall-snapshot, or
+inventory behaviour is asserted: those `40890e4`/`a735372` claims are digest-only (upstream
+404, files not opened) with no verifiable source in this repo — do not invent or set a flag,
+profile field, or expired-row argument from them. Do not describe the desk brief as compact,
+full, or HTTP 304. `Substrate.brief`
 (`services/desk-gateway/src/desk_gateway/upstreams.py`) POSTs `/brief` and returns the brief
-string only, so the result has no etag.
-
-`a735372` (PR #61) puts expiry mode and graph generation into the brief and the memory-search
-cache keys (`packages/mcp-server/src/memory-policy.ts`). The digest does not name an expired-row
-argument. Do not ask for one. Longer notes are `skills/desk-substrate`.
+string only, so the result has no etag. Longer notes are `skills/desk-substrate`.
 
 ## §2 desk_memory_recall
 
@@ -93,11 +84,9 @@ A miss is not "no such session". Do not retain into it.
 
 Retain a decision, a verified command, an environment fact or a gotcha. Do not retain a
 transcript, a secret, another seat's work, or an omp session digest. The gateway writes the
-seat's own bank. `feb597f` (PR #67, stat `packages/mcp-server/src/memory-write.ts`) keeps today's
-memory digests unless an operator opts in. That does not add a desk argument. Do not run the
-`skills` CLI, the guarded migrate, or a drill (`packages/cli/src/skills.ts`,
-`packages/mcp-server/src/index-store.ts` in that stat). `6e0dfd4` (PR #66) adds `skills_list`
-and `skills_approve`; they are not on this endpoint.
+seat's own bank. No `feb597f`/`6e0dfd4` digest, migrate, sweep, drill, `skills_list`, or
+`skills_approve` behaviour is asserted here (digest-only; upstream 404, files not opened), and
+none adds a desk argument. Do not run the `skills` CLI, a guarded migrate, or a drill from a seat.
 
 ## §4 desk_docs_search
 

@@ -135,12 +135,11 @@
       "name": "desk-substrate",
       "repo": "swcstudiospace/programming-desk",
       "path": "grokbot/skills/desk-substrate/SKILL.md",
-      "ref": "bot-00-programming-lead/desk-substrate-memory-skills",
+      "ref": "main",
       "default_branch": "main",
-      "pending": true,
-      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/230",
+      "pending": false,
       "owner_seat": "bot-00-programming-lead",
-      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Pending on this draft branch only: receipt records G-1/G-2 FAIL, not merge-ready — do not re-save as a standing or approved skill until merged with bot-06-quality-security ownership/approval recorded."
+      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Lands on main only when this change merges after cure: receipt records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge or re-save as a standing or approved skill until bot-06-quality-security ownership/approval and approved_by are recorded. No pending_pr: on merge the path is on main, so Lead re-saves from main."
     },
     {
       "name": "desk-run",

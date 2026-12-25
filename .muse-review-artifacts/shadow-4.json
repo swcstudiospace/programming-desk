@@ -2,5 +2,5 @@
   "status": "stale-placeholder",
   "verdict": null,
   "do_not_rely": true,
-  "note": "Empty placeholder carried in PR 230 diff for head 5aa420666199749e2247f960ae3d02415857a05a. No verdict. Delete before any cured merge."
+  "note": "Stale tombstone carried in PR 230 diff, superseded against current head 8f5c930508aa9569eafaeed11d4524cf1c6fb233. No verdict. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-4.json) before any cured merge."
 }

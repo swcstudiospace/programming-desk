@@ -15,7 +15,7 @@ The names below are the eight tools in `contracts/tool-rosters/_core.yaml`. A to
 Sync: `skills/desk-shared-memory/SKILL.md` is the desk copy of this skill. Edit both copies
 in the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
-or `desk_*` tool names drift apart.
+(number, title), `desk_*` tool names, or per-section body rules drift apart.
 
 ```
 Need desk context?
@@ -40,7 +40,7 @@ Never put a token, passphrase, tailnet name or `railway.internal` host in an arg
 
 Call it at the start of a turn. Optional arguments are `graph_id` (shape `ut-` plus a slug and eight hex digits), `task_id` and `refresh`. There is no `profile` and no `if_none_match`. Gateway-source details (cache TTL/value, upstream method/path/payload, etag or revision-marker behaviour) are **not asserted** here: those source files are not in this diff and were not inspected for this PR, so do not rely on any such detail until verified against opened source in a PR that includes it. Read the substrate result and the recall result separately, so an empty substrate string is not an empty recall. For LEAD the result also carries the intake queue. An upstream `error` inside the result is still a failed lookup. Record it. An empty recall with no `reason` is unknown, not "nothing is stored".
 
-No substrate single-flight, stale-while-revalidate, brief-profile, recall-snapshot, or inventory behaviour is asserted: those `40890e4`/`a735372` claims are digest-only (upstream 404, files not opened) with no verifiable source in this repo — do not invent or set a flag, profile field, or expired-row argument from them. Do not describe the desk brief as compact, full, or HTTP 304, and do not assert upstream method/path, etag, or revision-marker behaviour from sources not in this diff. Longer notes are `grokbot/skills/desk-substrate`.
+No substrate single-flight, stale-while-revalidate, brief-profile, recall-snapshot, or inventory behaviour is asserted: those `40890e4`/`a735372` claims are digest-only (upstream 404, files not opened) with no verifiable source in this repo — do not invent or set a flag, profile field, or expired-row argument from them. Do not describe the desk brief as compact, full, or HTTP 304, and do not assert upstream method/path, etag, or revision-marker behaviour from sources not in this diff. Longer notes are `skills/desk-substrate`.
 
 ## §2 desk_memory_recall
 

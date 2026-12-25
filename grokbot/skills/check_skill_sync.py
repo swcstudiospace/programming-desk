@@ -11,6 +11,12 @@ retitling a heading in one copy fails even if its `§N` number is reused or
 still mentioned in prose (F-74). Tool comparison is restricted to the eight core gateway tool names
 in contracts/tool-rosters/_core.yaml, matched on word boundaries, so module or
 path tokens such as ``desk_gateway`` are never mistaken for tool names (F-61).
+Per-section body text under each numbered heading is also compared
+(normalised for whitespace and the `grokbot/skills/` path prefix, and cut at
+the next unnumbered heading), so a rule, cache, bank, or retain sentence that
+changes in one copy's section body fails even when its heading and tool
+names are unchanged (F-84). Frontmatter, introductions, and sync notes are
+audience framing and are not compared.
 Run: python3 grokbot/skills/check_skill_sync.py
 """
 import re
@@ -37,6 +43,8 @@ CORE_TOOLS = (
     "desk_doctor",
 )
 _TOOL_RE = re.compile(r"\b(" + "|".join(CORE_TOOLS) + r")\b")
+_HEADING_RE = re.compile(r"^#{1,6}\s+§(\d+)\b[ \t]*(.*)$", flags=re.MULTILINE)
+_UNNUMBERED_HEADING_RE = re.compile(r"^#{1,6}\s+(?!§\d+\b)", flags=re.MULTILINE)
 
 
 def sections(text):
@@ -62,6 +70,29 @@ def tools(text):
     return set(_TOOL_RE.findall(text))
 
 
+def body_sections(text):
+    # Map each §N to its normalised body (heading line plus text up to the
+    # next numbered heading or the first following unnumbered heading, so a
+    # desk-only section after the last numbered section is not compared).
+    # Whitespace is collapsed and the audience path prefix is normalised, so
+    # re-wrapping or `grokbot/skills/` vs `skills/` references do not fail;
+    # any sentence-level rule change inside a section does (F-84).
+    matches = list(_HEADING_RE.finditer(text))
+    bodies = {}
+    for i, match in enumerate(matches):
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        chunk = text[match.start() : end]
+        cut = _UNNUMBERED_HEADING_RE.search(chunk, pos=chunk.find("\n"))
+        if cut:
+            chunk = chunk[: cut.start()]
+        chunk = "\n".join(
+            line for line in chunk.splitlines() if line.strip() != "---"
+        )
+        chunk = chunk.replace("grokbot/skills/", "skills/")
+        bodies[match.group(1)] = " ".join(chunk.split())
+    return bodies
+
+
 def main():
     failed = False
     for desk_path, grok_path, check_tools in PAIRS:
@@ -73,9 +104,24 @@ def main():
         if check_tools and tools(desk) != tools(grok):
             print(f"FAIL desk_* tools differ: {desk_path} {sorted(tools(desk))} != {grok_path} {sorted(tools(grok))}")
             failed = True
+        desk_bodies = body_sections(desk)
+        grok_bodies = body_sections(grok)
+        differing = sorted(
+            (set(desk_bodies) | set(grok_bodies)) - {
+                n for n in desk_bodies.keys() & grok_bodies.keys()
+                if desk_bodies[n] == grok_bodies[n]
+            },
+            key=lambda n: int(n),
+        )
+        if differing:
+            print(
+                f"FAIL section body differs (§{', §'.join(differing)}): "
+                f"{desk_path} != {grok_path}"
+            )
+            failed = True
     if failed:
         return 1
-    print("ok: paired skill copies carry the same numbered sections and desk_* tools")
+    print("ok: paired skill copies carry the same numbered sections, desk_* tools and section bodies")
     return 0
 
 

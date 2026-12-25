@@ -2,5 +2,5 @@
   "status": "stale-placeholder",
   "verdict": null,
   "do_not_rely": true,
-  "note": "Stale tombstone carried in PR 230 diff, superseded against current head 99d01d3068322bf1a7f40fc6c2022d16eae5a6f1. No verdict. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-1.json) before any cured merge."
+  "note": "Stale tombstone carried in PR 230 diff, superseded against current head 878d6532b038fd4e9c7a8d8815ef7a0276a47ee6. No verdict. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-1.json) before any cured merge."
 }

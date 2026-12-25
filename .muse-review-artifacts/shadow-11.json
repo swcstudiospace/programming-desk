@@ -2,5 +2,5 @@
   "status": "stale-placeholder",
   "verdict": null,
   "do_not_rely": true,
-  "note": "Stale tombstone carried in PR 230 diff, against superseded head 2007c6c0c684f5339cd064c685f9fa153eebd80e (reviewed head 8287c5cc49eaa9880f0a09747d0fab79034593bf). The full round-11 panel verdict formerly in this file is removed by this tombstone so no verdict, score or signature is committed to the repository. Review output is transient and must not be committed. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-11.json) before any cured merge."
+  "note": "Stale tombstone carried in PR 230 diff, against superseded head 2007c6c0c684f5339cd064c685f9fa153eebd80e (reviewed head 878d6532b038fd4e9c7a8d8815ef7a0276a47ee6). The full round-11 panel verdict formerly in this file is removed by this tombstone so no verdict, score or signature is committed to the repository. Review output is transient and must not be committed. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-11.json) before any cured merge."
 }

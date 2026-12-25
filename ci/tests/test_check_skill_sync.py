@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Focused checks for grokbot/skills/check_skill_sync.py (F-60/F-61).
+"""Focused checks for grokbot/skills/check_skill_sync.py (F-60/F-61/F-84).
 
 Proves the sync guard executes, passes on the live paired copies, and that
 its tool comparison ignores module/path tokens such as ``desk_gateway``
-while still detecting a missing core tool name.
+while still detecting a missing core tool name and per-section body drift.
 
     python3 -m pytest ci/tests/test_check_skill_sync.py -q
 """
@@ -86,6 +86,43 @@ def test_live_copy_heading_removal_is_detected_despite_prose_mention():
     assert "§2" in mutated  # mention remains after heading removal
     assert module.headings(mutated) != module.headings(desk_text)
     assert module.sections(mutated) != module.sections(desk_text)
+
+
+def test_body_sections_detects_rule_drift_in_one_copy():
+    # F-84: identical headings and tools, but a changed rule sentence inside
+    # a section body (cache/bank/retain semantics) must be detected.
+    module = _load()
+    before = (
+        "## §1 desk_brief\nCall it at the start of a turn.\n"
+        "## §2 desk_memory_recall\nThere is no bank argument.\n"
+    )
+    after_cache = before.replace(
+        "Call it at the start of a turn.",
+        "Call it at the start of a turn. The cache TTL is 60 seconds.",
+    )
+    assert module.headings(before) == module.headings(after_cache)
+    assert module.tools(before) == module.tools(after_cache)
+    assert module.body_sections(before) != module.body_sections(after_cache)
+    after_bank = before.replace(
+        "There is no bank argument.", "Recall searches the omp-sessions bank."
+    )
+    assert module.body_sections(before) != module.body_sections(after_bank)
+    # Re-wrapping and the grokbot/skills/ path prefix are normalised away.
+    assert module.body_sections(before + "See skills/desk-substrate.\n") == (
+        module.body_sections(before + "See grokbot/skills/desk-substrate.\n")
+    )
+
+
+def test_live_paired_copies_body_sections_match():
+    # F-84: against the live files, both pairs carry identical normalised
+    # per-section bodies, not only identical headings and tools.
+    module = _load()
+    for desk_path, grok_path, _check_tools in module.PAIRS:
+        desk_text = (REPO_ROOT / desk_path).read_text(encoding="utf-8")
+        grok_text = (REPO_ROOT / grok_path).read_text(encoding="utf-8")
+        assert module.body_sections(desk_text) == module.body_sections(
+            grok_text
+        ), desk_path
 
 
 def test_substrate_pair_checks_tools():

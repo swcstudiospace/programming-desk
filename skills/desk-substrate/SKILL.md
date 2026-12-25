@@ -18,7 +18,7 @@ inside its TTL, or on a skill-lifecycle command. The desk reaches the substrate 
 Sync: `grokbot/skills/desk-substrate/SKILL.md` is the Grok Bot copy of this skill. Edit both
 copies in the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
-or `desk_*` tool names drift apart.
+(number, title), `desk_*` tool names, or per-section body rules drift apart.
 
 ```
 Need substrate behavior?
@@ -53,15 +53,17 @@ that digest. Verify against the opened substrate source before asserting any of 
 here: those source files are not in this diff and were not inspected for this PR, so do not
 rely on any such value until verified against opened source in a PR that includes it. Read
 the substrate result and the recall result separately, so an empty substrate string is not
-read as an empty recall, and do not treat a `cached: true` result as HTTP 304.
+read as an empty recall, and do not treat a `cached: true` result as HTTP 304. Do not call
+the result compact or full.
 
 ### §2 Recall and retain
 
 `desk_memory_recall` has no bank argument in its roster schema
-(`contracts/tool-rosters/_core.yaml`). Which banks gateway recall searches is **not
-asserted** here: gateway source is not in this diff and was not inspected for this PR.
-`desk_memory_retain` still requires `receipt_path` or `source` (`skills/hindsight-memory`).
-`omp-sessions` contents, count, shape, and tagging are unverified and are not asserted here.
+(`contracts/tool-rosters/_core.yaml`); `desk_memory_retain` likewise takes no bank argument
+there and still requires `receipt_path` or `source` (`skills/hindsight-memory`). Which banks
+gateway recall searches is **not asserted** here: gateway source is not in this diff and was
+not inspected for this PR. `omp-sessions` contents, count, shape, and tagging are unverified
+and are not asserted here. Do not retain into `omp-sessions`.
 
 ### §3 Skill lifecycle
 

@@ -15,7 +15,7 @@ substrate address.
 Sync: `skills/desk-substrate/SKILL.md` is the desk copy of this skill. Edit both copies in
 the same PR so substantive rules do not diverge, and run
 `python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
-or `desk_*` tool names drift apart.
+(number, title), `desk_*` tool names, or per-section body rules drift apart.
 
 `swcstudiospace/agent-substrate` was not readable (GitHub 404) and its files were not opened.
 Behaviour from the `feb597f` history digest (`40890e4`, `a735372`, `1e5e719`, `6e0dfd4`,
@@ -36,23 +36,26 @@ Need substrate behavior?
 
 ## §1 Brief, gateway-verifiable only
 
-Gateway-source details (cache TTL/value, upstream method/path/payload, etag or
-revision-marker behaviour) are **not asserted** here: those source files are not in this
-diff and were not inspected for this PR, so do not rely on any such detail until verified
-against opened source in a PR that includes it. `desk_brief` has no `profile` or
-`if_none_match` argument, and a `cached: true` result is not HTTP 304. Do not call the
-result compact or full.
+`desk_brief` accepts `graph_id`, `task_id`, `refresh` only (`contracts/tool-rosters/_core.yaml`);
+`profile`, `if_none_match`, and a bank name are validation errors. Gateway-source details
+(cache TTL/value, upstream method/path/payload, revision-marker codes) are **not asserted**
+here: those source files are not in this diff and were not inspected for this PR, so do not
+rely on any such value until verified against opened source in a PR that includes it. Read
+the substrate result and the recall result separately, so an empty substrate string is not
+read as an empty recall, and do not treat a `cached: true` result as HTTP 304. Do not call
+the result compact or full.
 
 ## §2 Recall and retain
 
 `desk_memory_recall` has no bank argument in its roster schema
-(`contracts/tool-rosters/_core.yaml`); `desk_memory_retain` likewise takes no bank
-argument there. Which banks gateway recall searches is **not asserted** here: gateway
-source (`core.py`) is not in this diff and was not inspected for this PR. `omp-sessions`
-contents, count, shape, and tagging are unverified and are not asserted here. Do not
-retain into `omp-sessions`.
+(`contracts/tool-rosters/_core.yaml`); `desk_memory_retain` likewise takes no bank argument
+there and still requires `receipt_path` or `source` (`skills/hindsight-memory`). Which banks
+gateway recall searches is **not asserted** here: gateway source is not in this diff and was
+not inspected for this PR. `omp-sessions` contents, count, shape, and tagging are unverified
+and are not asserted here. Do not retain into `omp-sessions`.
 
 ## §3 Skill lifecycle
 
-No `skills` CLI subcommand, migrate, drill, or `skills_approve` is a gateway call, and none
-is asserted here from the digest. Do not invent a subcommand, and do not migrate or drill.
+No `skills` CLI subcommand, migrate, drill, or `skills_approve` is a desk tool, and none is
+asserted here from the digest. A skill still enters a seat's default set only by a reviewed
+pull request, `scripts/generate-templates.py`, and `skills/pack-sync`.

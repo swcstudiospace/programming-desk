@@ -1,5 +1,5 @@
 {
-  "note": "ref is the git ref where path exists. pending true means that ref is an open draft branch and default_branch does not contain path yet. After the pull request merges, Lead re-saves from default_branch. Grok Bot copies never write back. When pending is false and pending_pr is set, path is already on default_branch and that open draft changes the file: re-save from default_branch for the standing copy, and from the draft branch only to try the unmerged text.",
+  "note": "ref is the git ref where path exists. pending true means that ref is an open draft branch and default_branch does not contain path yet. After the pull request merges, Lead re-saves from default_branch. Grok Bot copies never write back. When pending is false and pending_pr is set, path is already on default_branch and that open draft changes the file: re-save from default_branch for the standing copy, and from the draft branch only to try the unmerged text. Omit pending_pr when there is no open draft. After that pull request merges, clear pending_pr and re-save from default_branch.",
   "skills": [
     {
       "name": "ultrathink-protocol",
@@ -135,11 +135,12 @@
       "name": "desk-substrate",
       "repo": "swcstudiospace/programming-desk",
       "path": "grokbot/skills/desk-substrate/SKILL.md",
-      "ref": "main",
+      "ref": "bot-00-programming-lead/desk-substrate-memory-skills",
       "default_branch": "main",
-      "pending": false,
+      "pending": true,
+      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/230",
       "owner_seat": "bot-00-programming-lead",
-      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Lands on main only when this change merges after cure: receipt records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge or re-save as a standing or approved skill until bot-06-quality-security ownership/approval and approved_by are recorded. No pending_pr: on merge the path is on main, so Lead re-saves from main."
+      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Pending open draft only: not on main yet and not a standing or approved skill. Receipt records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge this head or re-save as standing until bot-06-quality-security ownership/approval and approved_by are recorded. After a cured merge, clear pending_pr, set pending false, and Lead re-saves from main."
     },
     {
       "name": "desk-run",

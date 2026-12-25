@@ -54,7 +54,7 @@
       "expects_failure": true
     },
     {
-      "claim": "run_all fails on G-1 for skills/** and on G-2 only because approved_by is unset; G-3, G-4, G-5/G-6 and G-7 pass",
+      "claim": "run_all fails on G-1 for skills/** and on G-2 only because approved_by is unset; G-3 (11 files listed at run time only — see unverified for the two shadow artifacts), G-4, G-5/G-6 and G-7 pass",
       "evidence_command_index": 4,
       "expects_failure": true
     }
@@ -66,7 +66,8 @@
     "approved_by is unset. This receipt is not an independent review and is not a passing receipt.",
     "Receipt path requested as .receipts/lead/desk-substrate-memory-skills.json. That path matches no ownership rule, so the receipt is .receipts/bot-00-programming-lead/desk-substrate-memory-skills.json.",
     "DO NOT MERGE as-is: not merge-ready. G-1 FAILS because skills/** is owned by bot-06-quality-security and was edited from a bot-00 branch, and G-2 FAILS because approved_by is missing. Cure requires bot-06-quality-security to own/approve the skills/** change on its own authority and an independent approved_by to be recorded; this bot-00 receipt cannot cure either. Greptile was not run.",
-    "Round-2 (F-7/F-8/F-10/F-11): merge_blocked=true until that cure is recorded by the owning seat/independent approver — merging this head as-is would bypass those gates. The desk-substrate index entry now lands as ref=main/pending:false/no pending_pr on merge (the path is on main by that merge), not as a stale pending draft ref. Stale shadow artifact .muse-review-artifacts/shadow-1.json for superseded head 021c9b54 is deleted entirely in this change (not listed in files_changed). Substrate digest-only behaviour claims were stripped from the skill files (F-9); only gateway-verifiable rules remain asserted."
+    "Round-2 (F-7/F-8/F-10/F-11): merge_blocked=true until that cure is recorded by the owning seat/independent approver — merging this head as-is would bypass those gates. Substrate digest-only behaviour claims were stripped from the skill files (F-9); only gateway-verifiable rules remain asserted.",
+    "Round-3 (F-13/F-14/F-15/F-16): no cure for G-1/G-2 is claimed in this diff — merge_ready=false, merge_blocked=true, approved_by=null and approvals=[] stand, and this head must not be merged as-is. The desk-substrate Grok Bot index entry is now structurally a pending draft (ref=bot-00-programming-lead/desk-substrate-memory-skills, pending=true, pending_pr=PR 230), not ref=main/pending:false, so it cannot be re-saved from main as a standing/approved skill; after a cured merge, clear pending_pr, set pending=false, and re-save from main. The pending_pr lifecycle (omit the key when there is no open draft; after that pull request merges, clear pending_pr and re-save from default_branch) is restored in grokbot/skills/README.md and the index.json note, covering e.g. desk-run pending_pr 224. Correction to the earlier shadow claim: .muse-review-artifacts/shadow-1.json is present in the diff (empty, invalid JSON) and .muse-review-artifacts/shadow-2.json is present with internal headSha a6f221bffdcad1a061a5b6e13142c33630bd39e0, stale against reviewed head 16af5024d174cc92b6c1b73f3231d1cf1929dadd — neither is deleted. Both are now listed in files_changed (13 files total); the G-3 '11 files' pass covered only the 11 files listed at run time and does not cover them. Delete both stale shadow artifacts before any cured merge; do not rely on them."
   ],
   "files_changed": [
     "skills/desk-gateway/SKILL.md",
@@ -79,7 +80,9 @@
     "grokbot/skills/index.json",
     "grokbot/skills/README.md",
     "grokbot/README.md",
-    ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json"
+    ".receipts/bot-00-programming-lead/desk-substrate-memory-skills.json",
+    ".muse-review-artifacts/shadow-1.json",
+    ".muse-review-artifacts/shadow-2.json"
   ],
   "contract_changes": [],
   "rollback_plan": "Revert this commit. Skill text only; no schema, deploy, or data change.",

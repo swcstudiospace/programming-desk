@@ -1,5 +1,5 @@
 {
-  "note": "ref is the git ref where path exists. pending true means that ref is an open draft branch and default_branch does not contain path yet. After the pull request merges, Lead re-saves from default_branch. Grok Bot copies never write back. When pending is false and pending_pr is set, path is already on default_branch and that open draft changes the file: re-save from default_branch for the standing copy, and from the draft branch only to try the unmerged text. Omit pending_pr when there is no open draft. After that pull request merges, clear pending_pr and re-save from default_branch.",
+  "note": "ref is the git ref where path exists. pending true means that ref is an open draft branch and default_branch does not contain path yet. After the pull request merges, Lead re-saves from default_branch. Grok Bot copies never write back. When pending is false and pending_pr is set, path is already on default_branch and that open draft changes the file: re-save from default_branch for the standing copy, and from the draft branch only to try the unmerged text. pending_pr is a full URL string (for example https://github.com/swcstudiospace/programming-desk/pull/224), not a bare integer. Omit pending_pr when there is no open draft. After that pull request merges, clear pending_pr and re-save from default_branch.",
   "skills": [
     {
       "name": "ultrathink-protocol",
@@ -135,12 +135,11 @@
       "name": "desk-substrate",
       "repo": "swcstudiospace/programming-desk",
       "path": "grokbot/skills/desk-substrate/SKILL.md",
-      "ref": "bot-00-programming-lead/desk-substrate-memory-skills",
+      "ref": "main",
       "default_branch": "main",
-      "pending": true,
-      "pending_pr": 230,
+      "pending": false,
       "owner_seat": "bot-00-programming-lead",
-      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Pending open draft only: not on main yet and not a standing or approved skill. Receipt records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge this head or re-save as standing until bot-06-quality-security ownership/approval and approved_by are recorded. After a cured merge, clear pending_pr, set pending false, and Lead re-saves from main."
+      "purpose": "Reads substrate brief, durability, and skill-lifecycle behavior through the seat gateway. Canonical on main in the merged state this entry describes (ref main, pending false, no pending_pr); Lead re-saves from main. Receipt still records G-1 FAIL (skills/** owned by bot-06-quality-security) and G-2 FAIL (approved_by null), merge-blocked — do not merge this head or re-save as standing until bot-06-quality-security ownership/approval and approved_by are recorded."
     },
     {
       "name": "desk-run",
@@ -149,7 +148,7 @@
       "ref": "main",
       "default_branch": "main",
       "pending": false,
-      "pending_pr": 224,
+      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/224",
       "owner_seat": "bot-00-programming-lead",
       "purpose": "One /desk-run or /ultrathink command: native planning, gateway memory, pstack beside GSD commands, then a keyless cloud draft PR and the review-only Greptile gate."
     }

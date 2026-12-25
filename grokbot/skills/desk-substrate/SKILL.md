@@ -13,7 +13,9 @@ Grok Bot reaches the substrate only through the seat gateway
 substrate address.
 
 Sync: `skills/desk-substrate/SKILL.md` is the desk copy of this skill. Edit both copies in
-the same PR so substantive rules do not diverge.
+the same PR so substantive rules do not diverge, and run
+`python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
+drift apart.
 
 `swcstudiospace/agent-substrate` was not readable (GitHub 404) and its files were not opened.
 Behaviour from the `feb597f` history digest (`40890e4`, `a735372`, `1e5e719`, `6e0dfd4`,

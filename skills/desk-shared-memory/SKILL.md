@@ -17,7 +17,9 @@ the seat's `tools/list` does not exist. Do not call the substrate names the gate
 internally (`memory_search`, `memory_write`, `docs_search`, `skills_list`, `skills_approve`).
 
 Sync: `grokbot/skills/desk-shared-memory/SKILL.md` is the Grok Bot copy of this skill. Edit
-both copies in the same PR so substantive rules do not diverge.
+both copies in the same PR so substantive rules do not diverge, and run
+`python3 grokbot/skills/check_skill_sync.py` — it fails if the copies' numbered sections
+or `desk_*` tool names drift apart.
 
 ```
 Need desk context?

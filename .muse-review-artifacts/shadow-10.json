@@ -1,0 +1,6 @@
+{
+  "status": "stale-superseded-verdict-removed",
+  "verdict": null,
+  "do_not_rely": true,
+  "note": "The round-10 panel verdict formerly in this file (internal headSha 99d01d3068322bf1a7f40fc6c2022d16eae5a6f1, score, findings, a signature and a briefHash) is transient review output and is removed by this tombstone so no verdict is committed to the repository. Review artifacts are transient CI output and must not be committed to the repository. Do not rely on it and do not merge it as a carried artifact. Delete (caller: git rm .muse-review-artifacts/shadow-1.json .muse-review-artifacts/shadow-2.json .muse-review-artifacts/shadow-3.json .muse-review-artifacts/shadow-4.json .muse-review-artifacts/shadow-5.json .muse-review-artifacts/shadow-6.json .muse-review-artifacts/shadow-7.json .muse-review-artifacts/shadow-8.json .muse-review-artifacts/shadow-9.json .muse-review-artifacts/shadow-10.json) before any cured merge."
+}

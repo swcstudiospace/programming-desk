@@ -17,10 +17,14 @@ an unnumbered heading only after the last numbered section, so a desk-only
 trailing section is not compared), so a rule, cache, bank, or retain sentence
 that changes in one copy's section body — including after an unnumbered
 sub-heading inside a numbered section — fails even when its heading and tool
-names are unchanged (F-84/F-132). Frontmatter, introductions, and sync notes are
-audience framing and are not compared: tool names are collected only from
-numbered-section bodies (see tools()), so a tool named solely in
-frontmatter, an introduction, or a sync note does not count (F-110).
+names are unchanged (F-84/F-132). Tool names are collected from the whole
+text, frontmatter, introduction, sync notes and trailing sections included
+(F-142), and the regions body_sections() does not compare are checked
+asymmetrically in main(): core-tool names and unnumbered headings appearing
+in the Grok copy's frontmatter/introduction (before the first numbered
+heading) or its trailing unnumbered sections must already appear in the
+corresponding desk-copy region, so divergent Grok-only instructions there
+fail while legitimate desk-only framing/trailing sections still pass.
 Run: python3 grokbot/skills/check_skill_sync.py
 """
 import re
@@ -71,14 +75,63 @@ def headings(text):
 
 
 def tools(text):
-    # Numbered-section bodies only, matching the docstring contract (F-110):
-    # frontmatter, introductions, sync notes, and decision trees before the
-    # first numbered heading are audience framing and must not count. A
-    # heading-less fragment has no bodies, so it falls back to the whole
-    # fragment (the unit tests call tools() on bare snippets).
-    bodies = body_sections(text)
-    scope = "\n".join(bodies.values()) if bodies else text
-    return set(_TOOL_RE.findall(scope))
+    # Whole text (F-142): frontmatter, introductions, sync notes, decision
+    # trees and trailing unnumbered sections are re-saved with the Grok copy,
+    # so a core tool named only there must count. Restricting this to
+    # numbered-section bodies (the old F-110 contract) made those regions a
+    # blind spot for divergent instructions.
+    return set(_TOOL_RE.findall(text))
+
+
+def preamble(text):
+    # Region body_sections() does not compare: everything before the first
+    # numbered heading (frontmatter, introduction, sync note, decision tree).
+    match = _HEADING_RE.search(text)
+    return text[: match.start()] if match else text
+
+
+def trailing(text):
+    # Region body_sections() cuts away: from the first unnumbered heading
+    # after the last numbered heading to end of file ("" when there is none).
+    matches = list(_HEADING_RE.finditer(text))
+    if not matches:
+        return ""
+    cut = _UNNUMBERED_HEADING_RE.search(text, pos=matches[-1].end())
+    return text[cut.start() :] if cut else ""
+
+
+def _region_headings(region):
+    return [
+        " ".join(title.split())
+        for title in re.findall(r"^#{1,6}\s+(.*)$", region, flags=re.MULTILINE)
+    ]
+
+
+def unchecked_drift(desk_text, grok_text):
+    # F-142: fail on Grok-only tool mentions or unnumbered headings in the
+    # unchecked regions (preamble/frontmatter/introduction and trailing
+    # sections). Asymmetric by design: desk-only framing and desk-only
+    # trailing sections (e.g. desk-substrate Failure modes/Gate mapping)
+    # are legitimate audience differences and still pass.
+    problems = []
+    for label, region in (("preamble", preamble), ("trailing", trailing)):
+        desk_region = region(desk_text)
+        grok_region = region(grok_text)
+        extra_tools = set(_TOOL_RE.findall(grok_region)) - set(
+            _TOOL_RE.findall(desk_region)
+        )
+        if extra_tools:
+            problems.append(
+                f"{label} tools only in grokbot copy: {sorted(extra_tools)}"
+            )
+        extra_headings = set(_region_headings(grok_region)) - set(
+            _region_headings(desk_region)
+        )
+        if extra_headings:
+            problems.append(
+                f"{label} headings only in grokbot copy: {sorted(extra_headings)}"
+            )
+    return problems
 
 
 def body_sections(text):
@@ -137,6 +190,9 @@ def main():
                 f"FAIL section body differs (§{', §'.join(differing)}): "
                 f"{desk_path} != {grok_path}"
             )
+            failed = True
+        for problem in unchecked_drift(desk, grok):
+            print(f"FAIL unchecked region drift ({problem}): {desk_path} != {grok_path}")
             failed = True
     if failed:
         return 1

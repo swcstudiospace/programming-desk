@@ -16,7 +16,9 @@ Per-section body text under each numbered heading is also compared
 the next unnumbered heading), so a rule, cache, bank, or retain sentence that
 changes in one copy's section body fails even when its heading and tool
 names are unchanged (F-84). Frontmatter, introductions, and sync notes are
-audience framing and are not compared.
+audience framing and are not compared: tool names are collected only from
+numbered-section bodies (see tools()), so a tool named solely in
+frontmatter, an introduction, or a sync note does not count (F-110).
 Run: python3 grokbot/skills/check_skill_sync.py
 """
 import re
@@ -67,7 +69,14 @@ def headings(text):
 
 
 def tools(text):
-    return set(_TOOL_RE.findall(text))
+    # Numbered-section bodies only, matching the docstring contract (F-110):
+    # frontmatter, introductions, sync notes, and decision trees before the
+    # first numbered heading are audience framing and must not count. A
+    # heading-less fragment has no bodies, so it falls back to the whole
+    # fragment (the unit tests call tools() on bare snippets).
+    bodies = body_sections(text)
+    scope = "\n".join(bodies.values()) if bodies else text
+    return set(_TOOL_RE.findall(scope))
 
 
 def body_sections(text):

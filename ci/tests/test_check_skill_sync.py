@@ -57,6 +57,22 @@ def test_tools_matches_word_boundaries_only():
     assert module.tools("`desk_brief` §1 desk_brief.") == {"desk_brief"}
 
 
+def test_tools_ignores_frontmatter_intro_and_sync_note_mentions():
+    # F-110: with numbered headings present, tools() counts only section
+    # bodies — a tool named solely in frontmatter, the introduction/sync
+    # note, or the decision tree must not count. Heading-less fragments
+    # still fall back to the whole fragment.
+    module = _load()
+    text = (
+        "---\ndescription: desk_doctor desk_brief\n---\n"
+        "# Title\nIntro mentions desk_memory_retain. Sync: desk_event_emit.\n"
+        "tree ──▶ desk_docs_search. §1\n"
+        "## §1 desk_memory_recall\nCall desk_memory_recall here.\n"
+    )
+    assert module.tools(text) == {"desk_memory_recall"}
+    assert module.tools("desk_brief") == {"desk_brief"}
+
+
 def test_sections_counts_numbered_headings_only():
     module = _load()
     text = "## §1 Brief\nprose mentions §2 and §9\n### §2 Recall\ntree ──▶ §3\n"

@@ -143,8 +143,7 @@ Durability: upstream method/path, etag, cache-internal, and revision-marker deta
 not asserted here (sources not in this diff, not inspected for this PR). Do not invent
 `etag`, `state`, `surface`, `if_none_match`, or `include_expired`, and do not treat
 `cached: true` as HTTP 304.
-There is no desk argument that asks recall to show expired rows; do not invent `etag`,
-`state`, `surface`, `if_none_match`, or `include_expired`.
+There is no desk argument that asks recall to show expired rows.
 
 No other substrate behaviour is asserted: `a735372`/`1e5e719` durability/index behaviour,
 `feb597f` hash/migrate/sweep/drill semantics, and `6e0dfd4` `skills_approve`/`skills_list`/

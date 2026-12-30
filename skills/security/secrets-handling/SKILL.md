@@ -132,7 +132,7 @@ The scanner is a net, not a guarantee — a review still looks.
 **False positives:** mark the line and say why.
 
 ```python
-EXAMPLE_KEY = <stripe-published-test-key>  # pragma: allowlist secret — Stripe's published test key
+EXAMPLE_KEY = "<stripe-published-test-key>"  # pragma: allowlist secret — Stripe's published test key
 ```
 
 An allowlist entry with a reason is reviewable. A disabled scanner is not — and PD-3 covers the

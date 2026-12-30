@@ -196,6 +196,105 @@
       "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/226",
       "owner_seat": "bot-00-programming-lead",
       "purpose": "Lane sustain (a14, a15) against agent-swarm main, including the v2.1 registry, ACP, drift gates, the Cursor runner ban, and the keyless preflight remedy."
+    },
+    {
+      "name": "ultrathink-think",
+      "repo": "swcstudiospace/claude-ultrathink",
+      "path": "hosts/grok-bot/skills/ultrathink-think/SKILL.md",
+      "ref": "c8c62900a6e830d2d94a2a35f87a6f9b4fad04eb",
+      "default_branch": "main",
+      "pending": false,
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Toggles Graph of Thought or shows the last graph sketch and waves.",
+      "desk_copy": "grokbot/skills/ultrathink-think/SKILL.md"
+    },
+    {
+      "name": "ultrathink-engine",
+      "repo": "swcstudiospace/claude-ultrathink",
+      "path": "hosts/grok-bot/skills/ultrathink-engine/SKILL.md",
+      "ref": "c8c62900a6e830d2d94a2a35f87a6f9b4fad04eb",
+      "default_branch": "main",
+      "pending": false,
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Shows the planning engine route. On the box it stays host:grok-bot.",
+      "desk_copy": "grokbot/skills/ultrathink-engine/SKILL.md"
+    },
+    {
+      "name": "ultrathink-last",
+      "repo": "swcstudiospace/claude-ultrathink",
+      "path": "hosts/grok-bot/skills/ultrathink-last/SKILL.md",
+      "ref": "c8c62900a6e830d2d94a2a35f87a6f9b4fad04eb",
+      "default_branch": "main",
+      "pending": false,
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Shows the last uplifted spec as a path and a short summary.",
+      "desk_copy": "grokbot/skills/ultrathink-last/SKILL.md"
+    },
+    {
+      "name": "ultrathink-lessons",
+      "repo": "swcstudiospace/claude-ultrathink",
+      "path": "hosts/grok-bot/skills/ultrathink-lessons/SKILL.md",
+      "ref": "c8c62900a6e830d2d94a2a35f87a6f9b4fad04eb",
+      "default_branch": "main",
+      "pending": false,
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Lists, recalls, or promotes lessons. Promotion writes a draft only.",
+      "desk_copy": "grokbot/skills/ultrathink-lessons/SKILL.md"
+    },
+    {
+      "name": "ultrathink-hitl",
+      "repo": "swcstudiospace/claude-ultrathink",
+      "path": "hosts/grok-bot/skills/ultrathink-hitl/SKILL.md",
+      "ref": "c8c62900a6e830d2d94a2a35f87a6f9b4fad04eb",
+      "default_branch": "main",
+      "pending": false,
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Toggles the clarifier or shows the last questions and answers.",
+      "desk_copy": "grokbot/skills/ultrathink-hitl/SKILL.md"
+    },
+    {
+      "name": "ultrathink-teach-admin",
+      "repo": "swcstudiospace/claude-ultrathink",
+      "path": "hosts/grok-bot/skills/ultrathink-teach-admin/SKILL.md",
+      "ref": "c8c62900a6e830d2d94a2a35f87a6f9b4fad04eb",
+      "default_branch": "main",
+      "pending": false,
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Full Teachable Moments CLI. Promote stays drafts-only.",
+      "desk_copy": "grokbot/skills/ultrathink-teach-admin/SKILL.md"
+    },
+    {
+      "name": "ultrathink-pstack",
+      "repo": "swcstudiospace/programming-desk",
+      "path": "grokbot/skills/ultrathink-pstack/SKILL.md",
+      "ref": "bot-00-programming-lead/ultrathink-skills-sync",
+      "default_branch": "main",
+      "pending": true,
+      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/227",
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Critique alternative, unit flags, Cursor /gsd-* skill map, and the repeated-finding hand-off. Upstream has no SKILL.md."
+    },
+    {
+      "name": "gsd-ship-pr",
+      "repo": "swcstudiospace/programming-desk",
+      "path": "grokbot/skills/gsd-ship-pr/SKILL.md",
+      "ref": "bot-00-programming-lead/ultrathink-skills-sync",
+      "default_branch": "main",
+      "pending": true,
+      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/227",
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Plugin ship path on main c8c6290. Ming's VPS keeps ship.autoMerge and ship.deleteBranch on."
+    },
+    {
+      "name": "gsd-runtime",
+      "repo": "swcstudiospace/programming-desk",
+      "path": "grokbot/skills/gsd-runtime/SKILL.md",
+      "ref": "bot-00-programming-lead/ultrathink-skills-sync",
+      "default_branch": "main",
+      "pending": true,
+      "pending_pr": "https://github.com/swcstudiospace/programming-desk/pull/227",
+      "owner_seat": "bot-00-programming-lead",
+      "purpose": "Omp planning flight. Paragraphs marked requires claude-ultrathink#34 need PR 34 at 87411ed."
     }
   ]
 }

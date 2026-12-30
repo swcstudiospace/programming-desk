@@ -130,7 +130,7 @@ Nesting stops at two levels. The parent may spawn `a01-orchestrator`. A01 may sp
 
 `scripts/swarm_run.py` `preflight_signing` at `825a69918256c8cbe25e608aa44e52ea7272ae9d` refuses before any task is claimed when `task.assign` cannot be signed. `--dry-run` takes the same check. When no real key is configured and no insecure dev key is loaded, the process raises `E-POLICY` with this text:
 
-> fail-closed: no signing key configured — task transitions and gate verdicts are signed, so a run cannot start without one. Set SWARM_ED25519_KEY to a 64-hex Ed25519 seed (or SWARM_SIGNING_KEY to any secret) and re-run; SWARM_ALLOW_INSECURE_DEV_KEY=1 permits an unsigned local dev key (never combine it with SWARM_REQUIRE_KEY=1).
+> fail-closed: no signing key configured — task transitions and gate verdicts are signed, so a run cannot start without one. Set SWARM_ED25519_KEY to a 64-hex Ed25519 seed (or SWARM_SIGNING_KEY to any secret) and re-run; SWARM_ALLOW_INSECURE_DEV_KEY=<1> permits an unsigned local dev key (never combine it with SWARM_REQUIRE_KEY=<1>).
 
 That sentence is the remedy for a controller that is allowed to run the headless runner outside Cursor. Name the variables. Never print, log, or commit a seed.
 

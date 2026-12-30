@@ -141,7 +141,7 @@ tmux new -s bot-01-build
 where `ps` shows it to every user, and often into logs.
 
 ```bash
-export API_KEY=<your-api-key>              # in history, in `ps`, shared box
+export API_KEY="<your-api-key>"            # in history, in `ps`, shared box
 set -a; source /workspace/shared/.env.local; set +a   # file with 0600, outside git
 ```
 

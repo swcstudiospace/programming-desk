@@ -68,15 +68,15 @@ It must never be committed. Remote state with encryption.
 
 - A literal in source
 - A config file that is committed
-- A default value in code — `os.environ.get("KEY", "sk-live-...")` is a committed secret
+- A default value in code — `os.environ.get("KEY", "your-api-key-here")` is a committed secret
 - A test fixture, even a "fake" one that happens to be real
 - A comment, including a commented-out line
 - Shell history — see the remote-dev-machine skill §5
 - CI logs — mask them, and check that the masking works
 
 ```python
-api_key = os.environ["API_KEY"]                    # fails loudly if unset
-api_key = os.environ.get("API_KEY", "sk-live-...") # committed secret with a fallback
+API_KEY = os.environ["API_KEY"]                        # fails loudly if unset
+API_KEY = os.environ.get("API_KEY", "your-api-key-here") # committed secret with a fallback
 ```
 
 Fail loudly on a missing secret. A silent fallback to a default means the application runs with
@@ -132,7 +132,7 @@ The scanner is a net, not a guarantee — a review still looks.
 **False positives:** mark the line and say why.
 
 ```python
-EXAMPLE_KEY = <stripe-published-test-key>  # pragma: allowlist secret — Stripe's published test key
+EXAMPLE_KEY = "<stripe-published-test-key>"  # pragma: allowlist secret — Stripe's published test key
 ```
 
 An allowlist entry with a reason is reviewable. A disabled scanner is not — and PD-3 covers the

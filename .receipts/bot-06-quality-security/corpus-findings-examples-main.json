@@ -1,5 +1,5 @@
 {
-  "task_id": "corpus-secret-examples-main",
+  "task_id": "corpus-findings-examples-main",
   "bot": "bot-06-quality-security",
   "receipt_kind": "docs-fix",
   "started_at": "2026-12-30T21:35:00Z",
@@ -7,14 +7,14 @@
   "approved_by": "human:SomeRandmGuyy",
   "approval_note": "Owner ruling in the Muse main chat, 2026-12-31 08:32 AEDT: 'Inspect and redact via PRs \u2014 report what's real first', for the corpus secret-findings set. Executed by a Muse lane under that ruling.",
   "repo": "https://github.com/swcstudiospace/programming-desk",
-  "branch": "bot-06-quality-security/corpus-secret-examples-main",
+  "branch": "bot-06-quality-security/corpus-findings-examples-main",
   "base": "main",
   "base_sha": "b96b9ecbb2ca9a906e668187ccc9e38abacf7408",
   "files_changed": [
     "skills/platforms/remote-dev-machine/SKILL.md",
     "skills/projects/omega-prime/SKILL.md",
     "skills/security/secrets-handling/SKILL.md",
-    ".receipts/bot-06-quality-security/corpus-secret-examples-main.json"
+    ".receipts/bot-06-quality-security/corpus-findings-examples-main.json"
   ],
   "commands": [
     {

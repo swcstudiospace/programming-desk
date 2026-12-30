@@ -1,28 +1,61 @@
 {
-  "briefHash": "913ecd10ff4864cca75aa7227d7fd52190d2f8d0462fed78f097c51de17684c9",
+  "briefHash": "7ce2a6bc2d4b657d3b48174ab6d22ab9f0faaa470af47a0e21f7ee53d60caa3f",
   "verdict": {
-    "briefHash": "913ecd10ff4864cca75aa7227d7fd52190d2f8d0462fed78f097c51de17684c9",
+    "briefHash": "7ce2a6bc2d4b657d3b48174ab6d22ab9f0faaa470af47a0e21f7ee53d60caa3f",
     "repo": "swcstudiospace/programming-desk",
     "pr": 242,
-    "headSha": "f380eee3651f6b1a8497f5e4e03014dfd81bab50",
+    "headSha": "e127caa7941c6af1a4ff20806e2b6a41fbef225b",
     "round": 1,
     "score": {
-      "score": 4,
+      "score": 3,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 0,
+      "openMajors": 2,
       "openMinors": 0,
       "openNits": 0,
       "minorDeduction": 0,
-      "caps": [
-        "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
-      ],
+      "caps": [],
       "missingStages": [
         "incumbent"
       ],
       "stagesComplete": false
     },
-    "findings": [],
+    "findings": [
+      {
+        "id": "F-1",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 242,
+        "headSha": "e127caa7941c6af1a4ff20806e2b6a41fbef225b",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": ".muse-review-artifacts/shadow-1.json is committed in the same diff that adds .muse-review-artifacts/ to .gitignore; once tracked the ignore rule will not apply, defeating the stated intent and polluti",
+        "body": ".muse-review-artifacts/shadow-1.json is committed in the same diff that adds .muse-review-artifacts/ to .gitignore; once tracked the ignore rule will not apply, defeating the stated intent and polluting the repo with a generated CI artifact.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      },
+      {
+        "id": "F-2",
+        "repo": "swcstudiospace/programming-desk",
+        "pr": 242,
+        "headSha": "e127caa7941c6af1a4ff20806e2b6a41fbef225b",
+        "kind": "correctness",
+        "severity": "major",
+        "provenance": "panel:ember",
+        "title": "The committed shadow artifact is stale for this head: it records headSha e127caa7941c6af1a4ff20806e2b6a41fbef225b and PR 242 round 1, not reviewed head e127caa7941c6af1a4ff20806e2b6a41fbef225b, so it ",
+        "body": "The committed shadow artifact is stale for this head: it records headSha e127caa7941c6af1a4ff20806e2b6a41fbef225b and PR 242 round 1, not reviewed head e127caa7941c6af1a4ff20806e2b6a41fbef225b, so it misrepresents review state for the current commit.",
+        "disposition": {
+          "status": "open",
+          "round": 1
+        },
+        "roundRaised": 1,
+        "rubricVersion": "v2"
+      }
+    ],
     "stageRuns": [
       {
         "stage": "kb-context",
@@ -32,7 +65,7 @@
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 5 confidence 0.98"
+        "detail": "score 4 confidence 0.85"
       },
       {
         "stage": "claude",
@@ -61,8 +94,8 @@
       },
       {
         "stage": "adversary",
-        "status": "ran",
-        "detail": "0 refutation runs"
+        "status": "failed",
+        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/programming-desk/programming-desk (cwd default)\nmuse: warning: rules file at /home/runner/work/programming-desk/programming-desk/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project)"
       }
     ],
     "panelComplete": false,
@@ -161,33 +194,31 @@
         }
       ]
     },
-    "synthesisAt": 1798667454186,
-    "signature": "6ddc16db94c1b1a1e7b4ec69d04c66bb7e7e609d5ad07b546d700fe153ef10b7"
+    "synthesisAt": 1798667582864,
+    "signature": "a0de7c8492d2c279c8b8e509c5fc9163d1f5a12d782f1066472753a418642770"
   },
   "panelScore": {
-    "score": 4,
+    "score": 3,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 0,
+    "openMajors": 2,
     "openMinors": 0,
     "openNits": 0,
     "minorDeduction": 0,
-    "caps": [
-      "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
-    ],
+    "caps": [],
     "missingStages": [
       "incumbent"
     ],
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 4.5,
+    "score": 4,
     "rubricVersion": "v2",
     "openBlockers": 0,
     "openMajors": 0,
-    "openMinors": 1,
+    "openMinors": 2,
     "openNits": 0,
-    "minorDeduction": 0.5,
+    "minorDeduction": 1,
     "caps": [],
     "missingStages": [],
     "stagesComplete": true
@@ -215,9 +246,13 @@
   ],
   "diff": {
     "agreed": [],
-    "panelOnly": [],
+    "panelOnly": [
+      "|correctness|.muse-review-artifacts/shadow-1.json is committed in the same diff that adds .muse-review-artifacts/ to .gitignore; once",
+      "|correctness|The committed shadow artifact is stale for this head: it records headSha e127caa7941c6af1a4ff20806e2b6a41fbef225b and PR"
+    ],
     "incumbentOnly": [
-      ".muse-review-artifacts/shadow-1.json|correctness|This empty artifact file is committed under the directory just added to .gitignore; once tracked, .gitignore will not pr"
+      ".muse-review-artifacts/shadow-1.json|correctness|The committed verdict attests to headSha e127caa7941c6af1a4ff20806e2b6a41fbef225b, but the PR head for this change is e1",
+      ".muse-review-artifacts/shadow-1.json|correctness|This file is committed under .muse-review-artifacts/ in the same change that adds that directory to .gitignore; once tra"
     ]
   },
   "perLens": [
@@ -230,9 +265,9 @@
     },
     {
       "lens": "ember",
-      "raised": 0,
+      "raised": 2,
       "matched": 0,
-      "precision": 1,
+      "precision": 0,
       "recall": 0
     },
     {
@@ -258,7 +293,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/programming-desk-242-f380eee3651f",
+    "runId": "ci-swcstudiospace/programming-desk-242-e127caa7941c",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }

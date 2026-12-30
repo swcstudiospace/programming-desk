@@ -153,7 +153,7 @@ python -m omega_prime.grokbot.deploy check deploy/k8s
 
 Targets: `docker`, `compose`, `systemd`, `k8s`. `check` exits 0 for clean or warnings, 1 on an error, 2 on bad usage. Promotion-marker findings (`promote-without-staging-evidence`, `missing-promotion-approval-record`) are warnings. A filename is not an approval and does not replace Ming's yes.
 
-The token is a mode-0600 file owned by uid 10001. The host refuses a non-loopback bind without it, and refuses a token that group or others can read. Never put it in argv, an env var, a compose file, a unit, or a manifest. Clients send `Authorization: Bearer`.
+The token is a mode-0600 file owned by uid 10001. The host refuses a non-loopback bind without it, and refuses a token that group or others can read. Never put it in argv, an env var, a compose file, a unit, or a manifest. Clients send `Authorization: Bearer <token>` header.
 
 The image root is read-only. State goes to `/var/lib/omega-prime` (`OMEGA_PRIME_STATE_DIR`, `OMEGA_PRIME_AUDIT_LOG`). One replica: SSE sessions live in the process. `redteam/` is excluded from the image; `omega_prime/redteam/` Python adapters stay.
 

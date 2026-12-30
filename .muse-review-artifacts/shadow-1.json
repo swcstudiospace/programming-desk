@@ -1,71 +1,38 @@
 {
-  "briefHash": "3ab736ddc10fc3eec537e813ff510769f222f25311471f6a760d633ff2919e5e",
+  "briefHash": "5cf95cd44cd661710bdd5635df7550552e2491888a1c244d7b4b9e8f1e288c8f",
   "verdict": {
-    "briefHash": "3ab736ddc10fc3eec537e813ff510769f222f25311471f6a760d633ff2919e5e",
+    "briefHash": "5cf95cd44cd661710bdd5635df7550552e2491888a1c244d7b4b9e8f1e288c8f",
     "repo": "swcstudiospace/programming-desk",
     "pr": 241,
-    "headSha": "837bbee2d2fe797388555e1e7fb52354ed12efed",
+    "headSha": "49223a08b1b7d50bd55de41e4c154a4e633ec4be",
     "round": 1,
     "score": {
-      "score": 3,
+      "score": 4,
       "rubricVersion": "v2",
       "openBlockers": 0,
-      "openMajors": 2,
+      "openMajors": 0,
       "openMinors": 0,
       "openNits": 0,
       "minorDeduction": 0,
-      "caps": [],
+      "caps": [
+        "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
+      ],
       "missingStages": [
         "incumbent"
       ],
       "stagesComplete": false
     },
-    "findings": [
-      {
-        "id": "F-1",
-        "repo": "swcstudiospace/programming-desk",
-        "pr": 241,
-        "headSha": "837bbee2d2fe797388555e1e7fb52354ed12efed",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "skills/platforms/remote-dev-machine/SKILL.md: `export API_KEY=<your-api-key>` in a bash code block is invalid copy-paste shell: unquoted `<...>` is parsed as input redirection and will fail; the place",
-        "body": "skills/platforms/remote-dev-machine/SKILL.md: `export API_KEY=<your-api-key>` in a bash code block is invalid copy-paste shell: unquoted `<...>` is parsed as input redirection and will fail; the placeholder should be quoted, e.g. `export API_KEY=\"<your-api-key>\"`.",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      },
-      {
-        "id": "F-2",
-        "repo": "swcstudiospace/programming-desk",
-        "pr": 241,
-        "headSha": "837bbee2d2fe797388555e1e7fb52354ed12efed",
-        "kind": "correctness",
-        "severity": "major",
-        "provenance": "panel:ember",
-        "title": "skills/security/secrets-handling/SKILL.md: `EXAMPLE_KEY = <stripe-published-test-key>` in a python code block is a SyntaxError if copied; the placeholder should be a quoted string, e.g. `EXAMPLE_KEY =",
-        "body": "skills/security/secrets-handling/SKILL.md: `EXAMPLE_KEY = <stripe-published-test-key>` in a python code block is a SyntaxError if copied; the placeholder should be a quoted string, e.g. `EXAMPLE_KEY = \"<stripe-published-test-key>\"`.",
-        "disposition": {
-          "status": "open",
-          "round": 1
-        },
-        "roundRaised": 1,
-        "rubricVersion": "v2"
-      }
-    ],
+    "findings": [],
     "stageRuns": [
       {
         "stage": "kb-context",
         "status": "ran",
-        "detail": "3 parts across 3 files"
+        "detail": "4 parts across 4 files"
       },
       {
         "stage": "ember",
         "status": "ran",
-        "detail": "score 4 confidence 0.88"
+        "detail": "score 5 confidence 0.92"
       },
       {
         "stage": "claude",
@@ -85,7 +52,7 @@
       {
         "stage": "opengrep",
         "status": "ran",
-        "detail": "0 finding(s) from 0 match(es) on added lines (3 file(s) scanned, engine cache)"
+        "detail": "0 finding(s) from 0 match(es) on added lines (4 file(s) scanned, engine cache)"
       },
       {
         "stage": "ai-security",
@@ -94,8 +61,8 @@
       },
       {
         "stage": "adversary",
-        "status": "failed",
-        "detail": "adversary transport failed: muse completion failed (muse: workspace root: /home/runner/work/programming-desk/programming-desk (cwd default)\nmuse: warning: rules file at /home/runner/work/programming-desk/programming-desk/AGENTS.md exists, but the workspace is untrusted, so it is skipped for this session; restart with --trust-workspace to load project)"
+        "status": "ran",
+        "detail": "0 refutation runs"
       }
     ],
     "panelComplete": false,
@@ -194,31 +161,33 @@
         }
       ]
     },
-    "synthesisAt": 1798667039127,
-    "signature": "2a4aa64cb3fda896531759b4e0b386bdacfc1e4c9b130d61e88c3e4e88ee69bf"
+    "synthesisAt": 1798667193793,
+    "signature": "3c83ebf2cfbf76602907d5e7a43d1f8ce88bc14747ad89aafa2cca28ad3af408"
   },
   "panelScore": {
-    "score": 3,
+    "score": 4,
     "rubricVersion": "v2",
     "openBlockers": 0,
-    "openMajors": 2,
+    "openMajors": 0,
     "openMinors": 0,
     "openNits": 0,
     "minorDeduction": 0,
-    "caps": [],
+    "caps": [
+      "required stage(s) did not run (incumbent): capped at 4/5 until run or owner-waived"
+    ],
     "missingStages": [
       "incumbent"
     ],
     "stagesComplete": false
   },
   "incumbentScore": {
-    "score": 4,
+    "score": 5,
     "rubricVersion": "v2",
     "openBlockers": 0,
     "openMajors": 0,
-    "openMinors": 2,
+    "openMinors": 0,
     "openNits": 0,
-    "minorDeduction": 1,
+    "minorDeduction": 0,
     "caps": [],
     "missingStages": [],
     "stagesComplete": true
@@ -236,7 +205,7 @@
     {
       "stage": "opengrep",
       "status": "ran",
-      "detail": "0 finding(s) from 0 match(es) on added lines (3 file(s) scanned, engine pinned-download)"
+      "detail": "0 finding(s) from 0 match(es) on added lines (4 file(s) scanned, engine pinned-download)"
     },
     {
       "stage": "ai-security",
@@ -246,14 +215,8 @@
   ],
   "diff": {
     "agreed": [],
-    "panelOnly": [
-      "|correctness|skills/platforms/remote-dev-machine/SKILL.md: `export API_KEY=<your-api-key>` in a bash code block is invalid copy-paste",
-      "|correctness|skills/security/secrets-handling/SKILL.md: `EXAMPLE_KEY = <stripe-published-test-key>` in a python code block is a Synta"
-    ],
-    "incumbentOnly": [
-      "skills/platforms/remote-dev-machine/skill.md|correctness|`export API_KEY=<your-api-key>` is not valid runnable bash: unquoted `<` and `>` are parsed as redirection operators, no",
-      "skills/security/secrets-handling/skill.md|correctness|`EXAMPLE_KEY = <stripe-published-test-key>` is a Python SyntaxError: `<` is the comparison operator and cannot start the"
-    ]
+    "panelOnly": [],
+    "incumbentOnly": []
   },
   "perLens": [
     {
@@ -265,9 +228,9 @@
     },
     {
       "lens": "ember",
-      "raised": 2,
+      "raised": 0,
       "matched": 0,
-      "precision": 0,
+      "precision": 1,
       "recall": 0
     },
     {
@@ -293,7 +256,7 @@
     }
   ],
   "spend": {
-    "runId": "ci-swcstudiospace/programming-desk-241-837bbee2d2fe",
+    "runId": "ci-swcstudiospace/programming-desk-241-49223a08b1b7",
     "phase": "panel-shadow",
     "estimatedTokens": 96500
   }

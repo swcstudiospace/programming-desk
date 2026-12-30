@@ -75,8 +75,8 @@ It must never be committed. Remote state with encryption.
 - CI logs — mask them, and check that the masking works
 
 ```python
-API_KEY = os.environ["API_KEY"]                        # fails loudly if unset
-API_KEY = os.environ.get("API_KEY", "your-api-key-here") # committed secret with a fallback
+api_key = os.environ["API_KEY"]                        # fails loudly if unset
+api_key = os.environ.get("API_KEY", "your-api-key-here") # committed secret with a fallback
 ```
 
 Fail loudly on a missing secret. A silent fallback to a default means the application runs with
